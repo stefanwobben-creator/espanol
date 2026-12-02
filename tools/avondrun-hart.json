@@ -1,5 +1,5 @@
 {
- "wanneer": "2026-12-01T18:29:54.673Z",
+ "wanneer": "2026-12-02T23:44:22.861Z",
  "gelukt": true,
  "ladder": "server (https://espanol-qbm8.onrender.com/api/admin/llm) · anthropic:claude-sonnet-4-5 voorop",
  "voorraadDagen": null,
@@ -17,14 +17,14 @@
  },
  "versie": "v23.284",
  "klachten": [
-  "s655: afgekeurd — De zin is niet praktisch toepasbaar: 'me fui del café' is onnatuurlijk Spaans in deze context. Men zegt eerder 'salí del café' of 'me fui del café' alleen in specifieke situaties (bijv. ruzie)."
+  "tijdsaanduiding gevonden, dus eruit vóór de tegenlezer: s652 (anoche)"
  ],
  "mis": null,
  "kaalVerloop": [
   {
    "poging": 1,
    "gemaakt": 4,
-   "naZeef": 4,
+   "naZeef": 3,
    "naKeuring": 3
   }
  ],
@@ -34,5 +34,5 @@
  "gepubliceerd": true,
  "status": "gepubliceerd",
  "pogingen": 1,
- "afgemaakt": "2026-12-01T18:40:33.574Z"
+ "afgemaakt": "2026-12-02T23:54:44.643Z"
 }

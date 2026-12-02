@@ -4173,8 +4173,8 @@
     "s653": {
       "voice": "nTkjq09AuYgsNR8E4sDe",
       "model": "eleven_multilingual_v2",
-      "hash": "3eaf3cc9ed469249",
-      "tekens": 46
+      "hash": "2661ee659753f7c2",
+      "tekens": 55
     },
     "s654": {
       "voice": "nTkjq09AuYgsNR8E4sDe",
@@ -4185,8 +4185,8 @@
     "s655": {
       "voice": "nTkjq09AuYgsNR8E4sDe",
       "model": "eleven_multilingual_v2",
-      "hash": "a11cc556c2e0a535",
-      "tekens": 64
+      "hash": "a6bc6ac42e10a9d3",
+      "tekens": 62
     }
   },
   "dialogo-a": {
