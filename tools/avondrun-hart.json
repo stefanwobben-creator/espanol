@@ -1,31 +1,32 @@
 {
- "wanneer": "2026-12-02T23:44:22.861Z",
+ "wanneer": "2026-12-04T02:53:50.031Z",
  "gelukt": true,
  "ladder": "server (https://espanol-qbm8.onrender.com/api/admin/llm) · anthropic:claude-sonnet-4-5 voorop",
- "voorraadDagen": null,
+ "voorraadDagen": 0,
  "beloofd": {
-  "gaten": 0,
-  "toetsje": 0,
+  "gaten": 2,
+  "toetsje": 1,
   "kaal": 1,
-  "nieuweLes": 0
+  "nieuweLes": 1
  },
  "geleverd": {
-  "zinnen": 3,
-  "toetsjes": 0,
-  "kaal": 3,
-  "nieuweLes": 0
+  "zinnen": 10,
+  "toetsjes": 1,
+  "kaal": 4,
+  "nieuweLes": 1
  },
  "versie": "v23.284",
  "klachten": [
-  "tijdsaanduiding gevonden, dus eruit vóór de tegenlezer: s652 (anoche)"
+  "s669: afgekeurd — De zin is correct Spaans maar niet praktisch toepasbaar: niemand zegt 'de niña de mi vecino' in het dagelijks taalgebruik; 'buurmeisje' is onnatuurlijk.",
+  "1 van de 8 zinnen afgekeurd, de rest gaat door"
  ],
  "mis": null,
  "kaalVerloop": [
   {
    "poging": 1,
    "gemaakt": 4,
-   "naZeef": 3,
-   "naKeuring": 3
+   "naZeef": 4,
+   "naKeuring": 4
   }
  ],
  "reden": null,
@@ -33,6 +34,6 @@
  "gegenereerd": true,
  "gepubliceerd": true,
  "status": "gepubliceerd",
- "pogingen": 1,
- "afgemaakt": "2026-12-02T23:54:44.643Z"
+ "pogingen": 2,
+ "afgemaakt": "2026-12-04T03:03:40.060Z"
 }
