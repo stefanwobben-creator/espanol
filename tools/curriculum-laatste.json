@@ -1,6 +1,6 @@
 {
- "wanneer": "2026-12-04T02:53:50.031Z",
- "versie": "v23.284",
+ "wanneer": "2026-12-05T10:19:06.531Z",
+ "versie": "v23.285",
  "gaten": [
   {
    "tag": "les2",
@@ -15,58 +15,59 @@
  ],
  "reparatie": {
   "zinnen": [
-   "s652",
-   "s653",
-   "s654",
-   "s655",
-   "s656",
-   "s657",
-   "s658",
-   "s659",
-   "s660",
-   "s661"
+   "s669",
+   "s670",
+   "s671",
+   "s672",
+   "s673",
+   "s674",
+   "s675",
+   "s676",
+   "s677",
+   "s678"
   ],
   "toetsjes": [
    "q-imperativo-extra7"
   ]
  },
  "nieuweLes": {
-  "id": "b1-30",
-  "num": 30,
+  "id": "b1-31",
+  "num": 31,
   "niveau": "B1",
-  "titel": "Los recuerdos de la infancia",
-  "doel": "Leren praten over je jeugd en herinneringen uitwisselen met behulp van het imperfecto en het indefinido, en woordenschat rond kinderjaren en emoties.",
-  "doelEn": "To learn how to talk about childhood and share memories using the imperfect and preterite tenses, along with vocabulary related to childhood and emotions.",
+  "titel": "La vida en pareja: conflictos y soluciones",
+  "doel": "Leren praten over ruzies in een relatie en oplossingen bedenken",
+  "doelEn": "Learning to talk about relationship conflicts and finding solutions",
   "spiek": [
-   48
+   49
   ],
   "words": [
-   "w566",
-   "w567",
-   "w568",
-   "w569",
-   "w570",
-   "w571",
-   "w572",
-   "w573",
-   "w574",
-   "w575",
-   "w576",
-   "w577",
-   "w578",
-   "w579"
+   "w580",
+   "w581",
+   "w582",
+   "w583",
+   "w584",
+   "w585",
+   "w586",
+   "w587",
+   "w588",
+   "w589",
+   "w590",
+   "w591",
+   "w592",
+   "w593"
   ],
   "sents": [
-   "s662",
-   "s663",
-   "s664",
-   "s665",
-   "s666",
-   "s667",
-   "s668"
+   "s679",
+   "s680",
+   "s681",
+   "s682",
+   "s683",
+   "s684",
+   "s685",
+   "s686"
   ],
   "quizzes": [
-   "q-b1-30"
+   "q-b1-31"
   ]
  }
 }
