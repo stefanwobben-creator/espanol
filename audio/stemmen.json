@@ -4325,6 +4325,96 @@
       "model": "eleven_multilingual_v2",
       "hash": "92cc7f67e7d6fdbd",
       "tekens": 42
+    },
+    "s679": {
+      "voice": "nTkjq09AuYgsNR8E4sDe",
+      "model": "eleven_multilingual_v2",
+      "hash": "8ba378e9e7cc7ad6",
+      "tekens": 38
+    },
+    "s680": {
+      "voice": "nTkjq09AuYgsNR8E4sDe",
+      "model": "eleven_multilingual_v2",
+      "hash": "42d2257e2d87822b",
+      "tekens": 30
+    },
+    "s681": {
+      "voice": "nTkjq09AuYgsNR8E4sDe",
+      "model": "eleven_multilingual_v2",
+      "hash": "5d01f91d7879e48c",
+      "tekens": 51
+    },
+    "s682": {
+      "voice": "nTkjq09AuYgsNR8E4sDe",
+      "model": "eleven_multilingual_v2",
+      "hash": "10af985f3406301f",
+      "tekens": 37
+    },
+    "s683": {
+      "voice": "nTkjq09AuYgsNR8E4sDe",
+      "model": "eleven_multilingual_v2",
+      "hash": "d38703f44dda149a",
+      "tekens": 52
+    },
+    "s684": {
+      "voice": "nTkjq09AuYgsNR8E4sDe",
+      "model": "eleven_multilingual_v2",
+      "hash": "72882aaa1687f26a",
+      "tekens": 46
+    },
+    "s685": {
+      "voice": "nTkjq09AuYgsNR8E4sDe",
+      "model": "eleven_multilingual_v2",
+      "hash": "783d26f24c04152c",
+      "tekens": 57
+    },
+    "s686": {
+      "voice": "nTkjq09AuYgsNR8E4sDe",
+      "model": "eleven_multilingual_v2",
+      "hash": "60e06b5755a5ed5d",
+      "tekens": 59
+    },
+    "s687": {
+      "voice": "nTkjq09AuYgsNR8E4sDe",
+      "model": "eleven_multilingual_v2",
+      "hash": "617a99c37c5e4b0a",
+      "tekens": 39
+    },
+    "s688": {
+      "voice": "nTkjq09AuYgsNR8E4sDe",
+      "model": "eleven_multilingual_v2",
+      "hash": "1dcff31ab04e4b17",
+      "tekens": 40
+    },
+    "s689": {
+      "voice": "nTkjq09AuYgsNR8E4sDe",
+      "model": "eleven_multilingual_v2",
+      "hash": "9a2ef75f8f1902a3",
+      "tekens": 43
+    },
+    "s690": {
+      "voice": "nTkjq09AuYgsNR8E4sDe",
+      "model": "eleven_multilingual_v2",
+      "hash": "615c9be6aea2edce",
+      "tekens": 49
+    },
+    "s691": {
+      "voice": "nTkjq09AuYgsNR8E4sDe",
+      "model": "eleven_multilingual_v2",
+      "hash": "771f3a8faefe027d",
+      "tekens": 36
+    },
+    "s692": {
+      "voice": "nTkjq09AuYgsNR8E4sDe",
+      "model": "eleven_multilingual_v2",
+      "hash": "38104bf69eb7186d",
+      "tekens": 37
+    },
+    "s696": {
+      "voice": "nTkjq09AuYgsNR8E4sDe",
+      "model": "eleven_multilingual_v2",
+      "hash": "df67a287f113d9cf",
+      "tekens": 65
     }
   },
   "dialogo-a": {

@@ -1,6 +1,6 @@
 {
- "wanneer": "2026-12-05T10:19:06.531Z",
- "versie": "v23.285",
+ "wanneer": "2026-12-06T09:51:36.638Z",
+ "versie": "v23.286",
  "gaten": [
   {
    "tag": "les2",
@@ -15,59 +15,56 @@
  ],
  "reparatie": {
   "zinnen": [
-   "s669",
-   "s670",
-   "s671",
-   "s672",
-   "s673",
-   "s674",
-   "s675",
-   "s676",
-   "s677",
-   "s678"
+   "s687",
+   "s688",
+   "s689",
+   "s690",
+   "s691",
+   "s692",
+   "s696"
   ],
   "toetsjes": [
    "q-imperativo-extra7"
   ]
  },
  "nieuweLes": {
-  "id": "b1-31",
-  "num": 31,
+  "id": "b1-32",
+  "num": 32,
   "niveau": "B1",
-  "titel": "La vida en pareja: conflictos y soluciones",
-  "doel": "Leren praten over ruzies in een relatie en oplossingen bedenken",
-  "doelEn": "Learning to talk about relationship conflicts and finding solutions",
+  "titel": "El arte de viajar",
+  "doel": "Leerlingen leren over reizen, vervoer en culturele ervaringen, met focus op het gebruik van 'costar' en gerundio in context.",
+  "doelEn": "Students learn about travel, transport and cultural experiences, focusing on the use of 'costar' and gerundio in context.",
   "spiek": [
-   49
+   50
   ],
   "words": [
-   "w580",
-   "w581",
-   "w582",
-   "w583",
-   "w584",
-   "w585",
-   "w586",
-   "w587",
-   "w588",
-   "w589",
-   "w590",
-   "w591",
-   "w592",
-   "w593"
+   "w594",
+   "w595",
+   "w596",
+   "w597",
+   "w598",
+   "w599",
+   "w600",
+   "w601",
+   "w602",
+   "w603",
+   "w604",
+   "w605",
+   "w606",
+   "w607"
   ],
   "sents": [
-   "s679",
-   "s680",
-   "s681",
-   "s682",
-   "s683",
-   "s684",
-   "s685",
-   "s686"
+   "s697",
+   "s698",
+   "s699",
+   "s700",
+   "s701",
+   "s702",
+   "s703",
+   "s704"
   ],
   "quizzes": [
-   "q-b1-31"
+   "q-b1-32"
   ]
  }
 }
