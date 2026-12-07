@@ -1,5 +1,5 @@
 {
- "wanneer": "2026-12-06T09:51:36.639Z",
+ "wanneer": "2026-12-07T10:56:04.791Z",
  "gelukt": true,
  "ladder": "server (https://espanol-qbm8.onrender.com/api/admin/llm) · anthropic:claude-sonnet-4-5 voorop",
  "voorraadDagen": 0,
@@ -10,22 +10,26 @@
   "nieuweLes": 1
  },
  "geleverd": {
-  "zinnen": 7,
+  "zinnen": 10,
   "toetsjes": 1,
-  "kaal": 1,
+  "kaal": 4,
   "nieuweLes": 1
  },
- "versie": "v23.286",
+ "versie": "v23.288",
  "klachten": [
-  "tijdsaanduiding gevonden, dus eruit vóór de tegenlezer: s693 (anoche), s694 (de pequeño), s695 (esta mañana, mañana)"
+  "1 vraag/vragen afgekeurd (poging 1): vraag 8: De uitleg is onduidelijk: de zin 'No los cortes' is correct, maar de uitleg suggereert dat 'los tomates' het voornaamwoord vervangt, wat niet het geval is.",
+  "toetsje q-imperativo-extra7: 7 van de 8 vragen blijven staan, het toetsje gaat door zonder vraag 8",
+  "s724: afgekeurd — De zin is niet praktisch toepasbaar: 'denken om te sporten' is onnatuurlijk Spaans. Niemand zegt 'piensa hacer deporte', maar wel 'piensa en hacer deporte' of 'va a hacer deporte'.",
+  "1 van de 8 zinnen afgekeurd, de rest gaat door",
+  "toetsje van de nieuwe les: 2 vraag/vragen afgekeurd (vraag 4: De uitleg is onjuist: 'harás' is de toekomende tijd (vaststaand plan), terwijl 'vas a hacer' een plan aangeeft. De uitleg verwisselt de opties.; vraag 7: De uitleg is onjuist: 'iréis' is de toekomende tijd (vaststaand plan), terwijl 'vais a ir' een plan aangeeft. De uitleg verwisselt de opties.)"
  ],
  "mis": null,
  "kaalVerloop": [
   {
    "poging": 1,
    "gemaakt": 4,
-   "naZeef": 1,
-   "naKeuring": 1
+   "naZeef": 4,
+   "naKeuring": 4
   }
  ],
  "reden": null,
@@ -34,5 +38,5 @@
  "gepubliceerd": true,
  "status": "gepubliceerd",
  "pogingen": 1,
- "afgemaakt": "2026-12-06T10:02:26.653Z"
+ "afgemaakt": "2026-12-07T11:06:01.685Z"
 }

@@ -1,6 +1,6 @@
 {
- "wanneer": "2026-12-06T09:51:36.638Z",
- "versie": "v23.286",
+ "wanneer": "2026-12-07T10:56:04.790Z",
+ "versie": "v23.288",
  "gaten": [
   {
    "tag": "les2",
@@ -15,56 +15,58 @@
  ],
  "reparatie": {
   "zinnen": [
-   "s687",
-   "s688",
-   "s689",
-   "s690",
-   "s691",
-   "s692",
-   "s696"
+   "s709",
+   "s710",
+   "s711",
+   "s712",
+   "s713",
+   "s714",
+   "s715",
+   "s716",
+   "s717",
+   "s718"
   ],
   "toetsjes": [
    "q-imperativo-extra7"
   ]
  },
  "nieuweLes": {
-  "id": "b1-32",
-  "num": 32,
+  "id": "b1-33",
+  "num": 33,
   "niveau": "B1",
-  "titel": "El arte de viajar",
-  "doel": "Leerlingen leren over reizen, vervoer en culturele ervaringen, met focus op het gebruik van 'costar' en gerundio in context.",
-  "doelEn": "Students learn about travel, transport and cultural experiences, focusing on the use of 'costar' and gerundio in context.",
+  "titel": "El tiempo libre y los planes",
+  "doel": "De leerling kan praten over vrije tijd, hobby's en plannen maken in het Spaans, inclusief het gebruik van de toekomende tijd (futuro simple) en het werkwoord *pensar* + infinitief.",
+  "doelEn": "The student can talk about free time, hobbies and making plans in Spanish, including the use of the simple future tense (futuro simple) and the verb *pensar* + infinitive.",
   "spiek": [
-   50
+   51
   ],
   "words": [
-   "w594",
-   "w595",
-   "w596",
-   "w597",
-   "w598",
-   "w599",
-   "w600",
-   "w601",
-   "w602",
-   "w603",
-   "w604",
-   "w605",
-   "w606",
-   "w607"
+   "w608",
+   "w609",
+   "w610",
+   "w611",
+   "w612",
+   "w613",
+   "w614",
+   "w615",
+   "w616",
+   "w617",
+   "w618",
+   "w619",
+   "w620",
+   "w621"
   ],
   "sents": [
-   "s697",
-   "s698",
-   "s699",
-   "s700",
-   "s701",
-   "s702",
-   "s703",
-   "s704"
+   "s719",
+   "s720",
+   "s721",
+   "s722",
+   "s723",
+   "s725",
+   "s726"
   ],
   "quizzes": [
-   "q-b1-32"
+   "q-b1-33"
   ]
  }
 }
