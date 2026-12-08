@@ -1,5 +1,5 @@
 {
- "wanneer": "2026-12-07T10:56:04.791Z",
+ "wanneer": "2026-12-08T12:57:45.907Z",
  "gelukt": true,
  "ladder": "server (https://espanol-qbm8.onrender.com/api/admin/llm) · anthropic:claude-sonnet-4-5 voorop",
  "voorraadDagen": 0,
@@ -10,18 +10,18 @@
   "nieuweLes": 1
  },
  "geleverd": {
-  "zinnen": 10,
+  "zinnen": 9,
   "toetsjes": 1,
-  "kaal": 4,
+  "kaal": 3,
   "nieuweLes": 1
  },
- "versie": "v23.288",
+ "versie": "v23.289",
  "klachten": [
-  "1 vraag/vragen afgekeurd (poging 1): vraag 8: De uitleg is onduidelijk: de zin 'No los cortes' is correct, maar de uitleg suggereert dat 'los tomates' het voornaamwoord vervangt, wat niet het geval is.",
-  "toetsje q-imperativo-extra7: 7 van de 8 vragen blijven staan, het toetsje gaat door zonder vraag 8",
-  "s724: afgekeurd — De zin is niet praktisch toepasbaar: 'denken om te sporten' is onnatuurlijk Spaans. Niemand zegt 'piensa hacer deporte', maar wel 'piensa en hacer deporte' of 'va a hacer deporte'.",
-  "1 van de 8 zinnen afgekeurd, de rest gaat door",
-  "toetsje van de nieuwe les: 2 vraag/vragen afgekeurd (vraag 4: De uitleg is onjuist: 'harás' is de toekomende tijd (vaststaand plan), terwijl 'vas a hacer' een plan aangeeft. De uitleg verwisselt de opties.; vraag 7: De uitleg is onjuist: 'iréis' is de toekomende tijd (vaststaand plan), terwijl 'vais a ir' een plan aangeeft. De uitleg verwisselt de opties.)"
+  "s735: afgekeurd — De zin is niet natuurlijk Spaans: 'caer' in indefinido wordt 'caí' (ik viel), maar 'casi me caigo' (ik val bijna) is tegenwoordig tijd en past niet bij de context van een afgeronde gebeurtenis in het verleden.",
+  "1 vraag/vragen afgekeurd (poging 1): vraag 6: De zin '___ la mezcla en la fuente y métela en el horno.' slaat nergens op: je doet een mengsel in een ovenschaal, niet in een oven.",
+  "toetsje q-imperativo-extra7: 7 van de 8 vragen blijven staan, het toetsje gaat door zonder vraag 6",
+  "s744: afgekeurd — De uitleg is onjuist: het werkwoord in de zin is 'celebran' (presente), niet 'celebraban' (imperfecto).",
+  "1 van de 8 zinnen afgekeurd, de rest gaat door"
  ],
  "mis": null,
  "kaalVerloop": [
@@ -29,7 +29,7 @@
    "poging": 1,
    "gemaakt": 4,
    "naZeef": 4,
-   "naKeuring": 4
+   "naKeuring": 3
   }
  ],
  "reden": null,
@@ -37,6 +37,6 @@
  "gegenereerd": true,
  "gepubliceerd": true,
  "status": "gepubliceerd",
- "pogingen": 1,
- "afgemaakt": "2026-12-07T11:06:01.685Z"
+ "pogingen": 2,
+ "afgemaakt": "2026-12-08T13:07:50.900Z"
 }

@@ -1,6 +1,6 @@
 {
- "wanneer": "2026-12-07T10:56:04.790Z",
- "versie": "v23.288",
+ "wanneer": "2026-12-08T12:57:45.905Z",
+ "versie": "v23.289",
  "gaten": [
   {
    "tag": "les2",
@@ -15,58 +15,57 @@
  ],
  "reparatie": {
   "zinnen": [
-   "s709",
-   "s710",
-   "s711",
-   "s712",
-   "s713",
-   "s714",
-   "s715",
-   "s716",
-   "s717",
-   "s718"
+   "s727",
+   "s728",
+   "s729",
+   "s730",
+   "s731",
+   "s732",
+   "s733",
+   "s734",
+   "s736"
   ],
   "toetsjes": [
    "q-imperativo-extra7"
   ]
  },
  "nieuweLes": {
-  "id": "b1-33",
-  "num": 33,
+  "id": "b1-34",
+  "num": 34,
   "niveau": "B1",
-  "titel": "El tiempo libre y los planes",
-  "doel": "De leerling kan praten over vrije tijd, hobby's en plannen maken in het Spaans, inclusief het gebruik van de toekomende tijd (futuro simple) en het werkwoord *pensar* + infinitief.",
-  "doelEn": "The student can talk about free time, hobbies and making plans in Spanish, including the use of the simple future tense (futuro simple) and the verb *pensar* + infinitive.",
+  "titel": "Los recuerdos y las tradiciones",
+  "doel": "Leren praten over persoonlijke herinneringen en culturele tradities, met focus op verleden tijden (pretérito imperfecto) en woordenschat rond tradities en emoties.",
+  "doelEn": "To talk about personal memories and cultural traditions, focusing on past tenses (pretérito imperfecto) and vocabulary related to traditions and emotions.",
   "spiek": [
-   51
+   52
   ],
   "words": [
-   "w608",
-   "w609",
-   "w610",
-   "w611",
-   "w612",
-   "w613",
-   "w614",
-   "w615",
-   "w616",
-   "w617",
-   "w618",
-   "w619",
-   "w620",
-   "w621"
+   "w622",
+   "w623",
+   "w624",
+   "w625",
+   "w626",
+   "w627",
+   "w628",
+   "w629",
+   "w630",
+   "w631",
+   "w632",
+   "w633",
+   "w634",
+   "w635"
   ],
   "sents": [
-   "s719",
-   "s720",
-   "s721",
-   "s722",
-   "s723",
-   "s725",
-   "s726"
+   "s737",
+   "s738",
+   "s739",
+   "s740",
+   "s741",
+   "s742",
+   "s743"
   ],
   "quizzes": [
-   "q-b1-33"
+   "q-b1-34"
   ]
  }
 }
