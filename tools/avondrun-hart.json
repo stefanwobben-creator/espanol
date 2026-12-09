@@ -1,27 +1,23 @@
 {
- "wanneer": "2026-12-08T12:57:45.907Z",
+ "wanneer": "2026-12-09T14:05:39.065Z",
  "gelukt": true,
  "ladder": "server (https://espanol-qbm8.onrender.com/api/admin/llm) · anthropic:claude-sonnet-4-5 voorop",
- "voorraadDagen": 0,
+ "voorraadDagen": null,
  "beloofd": {
-  "gaten": 2,
-  "toetsje": 1,
+  "gaten": 0,
+  "toetsje": 0,
   "kaal": 1,
-  "nieuweLes": 1
+  "nieuweLes": 0
  },
  "geleverd": {
-  "zinnen": 9,
-  "toetsjes": 1,
+  "zinnen": 3,
+  "toetsjes": 0,
   "kaal": 3,
-  "nieuweLes": 1
+  "nieuweLes": 0
  },
- "versie": "v23.289",
+ "versie": "v23.290",
  "klachten": [
-  "s735: afgekeurd — De zin is niet natuurlijk Spaans: 'caer' in indefinido wordt 'caí' (ik viel), maar 'casi me caigo' (ik val bijna) is tegenwoordig tijd en past niet bij de context van een afgeronde gebeurtenis in het verleden.",
-  "1 vraag/vragen afgekeurd (poging 1): vraag 6: De zin '___ la mezcla en la fuente y métela en el horno.' slaat nergens op: je doet een mengsel in een ovenschaal, niet in een oven.",
-  "toetsje q-imperativo-extra7: 7 van de 8 vragen blijven staan, het toetsje gaat door zonder vraag 6",
-  "s744: afgekeurd — De uitleg is onjuist: het werkwoord in de zin is 'celebran' (presente), niet 'celebraban' (imperfecto).",
-  "1 van de 8 zinnen afgekeurd, de rest gaat door"
+  "s747: afgekeurd — De zin is wel correct Spaans, maar 'een lening vragen' is onnatuurlijk in deze context; in het Spaans zou men eerder 'betalen met creditcard' of 'de rekening splitsen' zeggen."
  ],
  "mis": null,
  "kaalVerloop": [
@@ -37,6 +33,6 @@
  "gegenereerd": true,
  "gepubliceerd": true,
  "status": "gepubliceerd",
- "pogingen": 2,
- "afgemaakt": "2026-12-08T13:07:50.900Z"
+ "pogingen": 1,
+ "afgemaakt": "2026-12-09T14:15:49.086Z"
 }

@@ -1,71 +1,14 @@
 {
- "wanneer": "2026-12-08T12:57:45.905Z",
- "versie": "v23.289",
- "gaten": [
-  {
-   "tag": "les2",
-   "soort": "verschijnsel",
-   "fouten": 23
-  },
-  {
-   "tag": "comparativos",
-   "soort": "verschijnsel",
-   "fouten": 5
-  }
- ],
+ "wanneer": "2026-12-09T14:05:39.064Z",
+ "versie": "v23.290",
+ "gaten": [],
  "reparatie": {
   "zinnen": [
-   "s727",
-   "s728",
-   "s729",
-   "s730",
-   "s731",
-   "s732",
-   "s733",
-   "s734",
-   "s736"
+   "s744",
+   "s745",
+   "s746"
   ],
-  "toetsjes": [
-   "q-imperativo-extra7"
-  ]
+  "toetsjes": []
  },
- "nieuweLes": {
-  "id": "b1-34",
-  "num": 34,
-  "niveau": "B1",
-  "titel": "Los recuerdos y las tradiciones",
-  "doel": "Leren praten over persoonlijke herinneringen en culturele tradities, met focus op verleden tijden (pretérito imperfecto) en woordenschat rond tradities en emoties.",
-  "doelEn": "To talk about personal memories and cultural traditions, focusing on past tenses (pretérito imperfecto) and vocabulary related to traditions and emotions.",
-  "spiek": [
-   52
-  ],
-  "words": [
-   "w622",
-   "w623",
-   "w624",
-   "w625",
-   "w626",
-   "w627",
-   "w628",
-   "w629",
-   "w630",
-   "w631",
-   "w632",
-   "w633",
-   "w634",
-   "w635"
-  ],
-  "sents": [
-   "s737",
-   "s738",
-   "s739",
-   "s740",
-   "s741",
-   "s742",
-   "s743"
-  ],
-  "quizzes": [
-   "q-b1-34"
-  ]
- }
+ "nieuweLes": null
 }
