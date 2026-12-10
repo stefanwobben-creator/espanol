@@ -1,5 +1,5 @@
 {
- "wanneer": "2026-12-09T14:05:39.065Z",
+ "wanneer": "2026-12-10T16:19:33.906Z",
  "gelukt": true,
  "ladder": "server (https://espanol-qbm8.onrender.com/api/admin/llm) · anthropic:claude-sonnet-4-5 voorop",
  "voorraadDagen": null,
@@ -10,22 +10,22 @@
   "nieuweLes": 0
  },
  "geleverd": {
-  "zinnen": 3,
+  "zinnen": 2,
   "toetsjes": 0,
-  "kaal": 3,
+  "kaal": 2,
   "nieuweLes": 0
  },
  "versie": "v23.290",
  "klachten": [
-  "s747: afgekeurd — De zin is wel correct Spaans, maar 'een lening vragen' is onnatuurlijk in deze context; in het Spaans zou men eerder 'betalen met creditcard' of 'de rekening splitsen' zeggen."
+  "tijdsaanduiding gevonden, dus eruit vóór de tegenlezer: s745 (después), s746 (ayer)"
  ],
  "mis": null,
  "kaalVerloop": [
   {
    "poging": 1,
    "gemaakt": 4,
-   "naZeef": 4,
-   "naKeuring": 3
+   "naZeef": 2,
+   "naKeuring": 2
   }
  ],
  "reden": null,
@@ -34,5 +34,5 @@
  "gepubliceerd": true,
  "status": "gepubliceerd",
  "pogingen": 1,
- "afgemaakt": "2026-12-09T14:15:49.086Z"
+ "afgemaakt": "2026-12-10T16:30:05.445Z"
 }

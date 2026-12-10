@@ -4689,8 +4689,8 @@
     "s744": {
       "voice": "nTkjq09AuYgsNR8E4sDe",
       "model": "eleven_multilingual_v2",
-      "hash": "1ca9c76cf29b8b84",
-      "tekens": 50
+      "hash": "64547113a3990f40",
+      "tekens": 51
     },
     "s745": {
       "voice": "nTkjq09AuYgsNR8E4sDe",
@@ -4703,6 +4703,12 @@
       "model": "eleven_multilingual_v2",
       "hash": "04f32602ce2853d4",
       "tekens": 70
+    },
+    "s747": {
+      "voice": "nTkjq09AuYgsNR8E4sDe",
+      "model": "eleven_multilingual_v2",
+      "hash": "c948b208f41e42ca",
+      "tekens": 65
     }
   },
   "dialogo-a": {
