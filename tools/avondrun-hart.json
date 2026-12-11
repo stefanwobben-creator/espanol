@@ -1,5 +1,5 @@
 {
- "wanneer": "2026-12-10T16:19:33.906Z",
+ "wanneer": "2026-12-11T17:36:19.786Z",
  "gelukt": true,
  "ladder": "server (https://espanol-qbm8.onrender.com/api/admin/llm) · anthropic:claude-sonnet-4-5 voorop",
  "voorraadDagen": null,
@@ -10,14 +10,15 @@
   "nieuweLes": 0
  },
  "geleverd": {
-  "zinnen": 2,
+  "zinnen": 1,
   "toetsjes": 0,
-  "kaal": 2,
+  "kaal": 1,
   "nieuweLes": 0
  },
  "versie": "v23.290",
  "klachten": [
-  "tijdsaanduiding gevonden, dus eruit vóór de tegenlezer: s745 (después), s746 (ayer)"
+  "tijdsaanduiding gevonden, dus eruit vóór de tegenlezer: s744 (anoche), s745 (cada día)",
+  "s747: afgekeurd — De zin is praktisch toepasbaar, maar het Spaans is niet natuurlijk: 'probamos enseguida que estaba muy ácido' is ongebruikelijk. Beter: 'probamos enseguida que estaba muy ácido' → 'al probarlo, notamos que estaba muy ácido' of 'probamos el vino enseguida y vimos que estaba muy ácido'."
  ],
  "mis": null,
  "kaalVerloop": [
@@ -25,7 +26,7 @@
    "poging": 1,
    "gemaakt": 4,
    "naZeef": 2,
-   "naKeuring": 2
+   "naKeuring": 1
   }
  ],
  "reden": null,
@@ -34,5 +35,5 @@
  "gepubliceerd": true,
  "status": "gepubliceerd",
  "pogingen": 1,
- "afgemaakt": "2026-12-10T16:30:05.445Z"
+ "afgemaakt": "2026-12-11T17:46:23.290Z"
 }
