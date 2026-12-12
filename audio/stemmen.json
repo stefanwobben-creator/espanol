@@ -4701,14 +4701,14 @@
     "s746": {
       "voice": "nTkjq09AuYgsNR8E4sDe",
       "model": "eleven_multilingual_v2",
-      "hash": "443ba6604309f15d",
-      "tekens": 67
+      "hash": "bea11f160f9502ac",
+      "tekens": 59
     },
     "s747": {
       "voice": "nTkjq09AuYgsNR8E4sDe",
       "model": "eleven_multilingual_v2",
-      "hash": "c948b208f41e42ca",
-      "tekens": 65
+      "hash": "2f957ef6c74b4cfc",
+      "tekens": 84
     }
   },
   "dialogo-a": {
