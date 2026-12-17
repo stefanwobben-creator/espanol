@@ -1,5 +1,5 @@
 {
- "wanneer": "2026-12-16T13:10:09.473Z",
+ "wanneer": "2026-12-17T08:06:03.272Z",
  "gelukt": true,
  "ladder": "server (https://espanol-qbm8.onrender.com/api/admin/llm) · anthropic:claude-sonnet-4-5 voorop",
  "voorraadDagen": null,
@@ -17,14 +17,14 @@
  },
  "versie": "v23.290",
  "klachten": [
-  "s747: afgekeurd — De zin is praktisch toepasbaar en correct Spaans, maar de uitleg is onnauwkeurig: 'podía ayudar' staat in de imperfecto, niet in de indefinido."
+  "tijdsaanduiding gevonden, dus eruit vóór de tegenlezer: s744 (anoche)"
  ],
  "mis": null,
  "kaalVerloop": [
   {
    "poging": 1,
    "gemaakt": 4,
-   "naZeef": 4,
+   "naZeef": 3,
    "naKeuring": 3
   }
  ],
@@ -34,5 +34,5 @@
  "gepubliceerd": true,
  "status": "gepubliceerd",
  "pogingen": 1,
- "afgemaakt": "2026-12-16T13:20:48.484Z"
+ "afgemaakt": "2026-12-17T08:16:48.694Z"
 }
