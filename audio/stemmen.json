@@ -4695,8 +4695,8 @@
     "s745": {
       "voice": "nTkjq09AuYgsNR8E4sDe",
       "model": "eleven_multilingual_v2",
-      "hash": "d729b2eee02c87f5",
-      "tekens": 50
+      "hash": "bea11f160f9502ac",
+      "tekens": 59
     },
     "s746": {
       "voice": "nTkjq09AuYgsNR8E4sDe",
@@ -4707,8 +4707,8 @@
     "s747": {
       "voice": "nTkjq09AuYgsNR8E4sDe",
       "model": "eleven_multilingual_v2",
-      "hash": "c226495f73d0c50c",
-      "tekens": 64
+      "hash": "9cee254b4575b56d",
+      "tekens": 52
     }
   },
   "dialogo-a": {
