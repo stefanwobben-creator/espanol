@@ -1,5 +1,5 @@
 {
- "wanneer": "2026-12-21T08:15:21.689Z",
+ "wanneer": "2026-12-22T08:20:58.689Z",
  "gelukt": true,
  "ladder": "server (https://espanol-qbm8.onrender.com/api/admin/llm) · anthropic:claude-sonnet-4-5 voorop",
  "voorraadDagen": null,
@@ -10,23 +10,20 @@
   "nieuweLes": 0
  },
  "geleverd": {
-  "zinnen": 2,
+  "zinnen": 4,
   "toetsjes": 0,
-  "kaal": 2,
+  "kaal": 4,
   "nieuweLes": 0
  },
  "versie": "v23.290",
- "klachten": [
-  "tijdsaanduiding gevonden, dus eruit vóór de tegenlezer: s744 (anoche)",
-  "s746: afgekeurd — De uitleg bevat een fout: 'olvidó' is incorrect in deze context; het moet 'olvidé' zijn (persoonlijk voornaamwoord ontbreekt in de uitleg)."
- ],
+ "klachten": [],
  "mis": null,
  "kaalVerloop": [
   {
    "poging": 1,
    "gemaakt": 4,
-   "naZeef": 3,
-   "naKeuring": 2
+   "naZeef": 4,
+   "naKeuring": 4
   }
  ],
  "reden": null,
@@ -35,5 +32,5 @@
  "gepubliceerd": true,
  "status": "gepubliceerd",
  "pogingen": 1,
- "afgemaakt": "2026-12-21T08:25:44.734Z"
+ "afgemaakt": "2026-12-22T08:30:31.382Z"
 }
