@@ -1,5 +1,5 @@
 {
- "wanneer": "2026-12-24T08:11:57.520Z",
+ "wanneer": "2026-12-25T08:30:02.705Z",
  "gelukt": true,
  "ladder": "server (https://espanol-qbm8.onrender.com/api/admin/llm) · anthropic:claude-sonnet-4-5 voorop",
  "voorraadDagen": null,
@@ -17,7 +17,7 @@
  },
  "versie": "v23.290",
  "klachten": [
-  "s747: afgekeurd — De zin is praktisch toepasbaar en het Spaans is correct, maar de uitleg is onnauwkeurig: 'pidieron' heeft de uitgang -ieron (niet -aron en -ieron)."
+  "s747: afgekeurd — De zin is niet praktisch toepasbaar: niemand zegt 'de leraar legde de grammatica uit' in het Spaans; natuurlijker is 'el profesor explicó la gramática' (wat al correct staat), maar de context van een werkplek of cursus is wel herkenbaar."
  ],
  "mis": null,
  "kaalVerloop": [
@@ -34,5 +34,5 @@
  "gepubliceerd": true,
  "status": "gepubliceerd",
  "pogingen": 1,
- "afgemaakt": "2026-12-24T08:21:41.698Z"
+ "afgemaakt": "2026-12-25T08:39:30.971Z"
 }
