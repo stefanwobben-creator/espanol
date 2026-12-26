@@ -1,5 +1,5 @@
 {
- "wanneer": "2026-12-25T08:30:02.705Z",
+ "wanneer": "2026-12-26T08:07:16.631Z",
  "gelukt": true,
  "ladder": "server (https://espanol-qbm8.onrender.com/api/admin/llm) · anthropic:claude-sonnet-4-5 voorop",
  "voorraadDagen": null,
@@ -10,22 +10,20 @@
   "nieuweLes": 0
  },
  "geleverd": {
-  "zinnen": 3,
+  "zinnen": 4,
   "toetsjes": 0,
-  "kaal": 3,
+  "kaal": 4,
   "nieuweLes": 0
  },
  "versie": "v23.290",
- "klachten": [
-  "s747: afgekeurd — De zin is niet praktisch toepasbaar: niemand zegt 'de leraar legde de grammatica uit' in het Spaans; natuurlijker is 'el profesor explicó la gramática' (wat al correct staat), maar de context van een werkplek of cursus is wel herkenbaar."
- ],
+ "klachten": [],
  "mis": null,
  "kaalVerloop": [
   {
    "poging": 1,
    "gemaakt": 4,
    "naZeef": 4,
-   "naKeuring": 3
+   "naKeuring": 4
   }
  ],
  "reden": null,
@@ -34,5 +32,5 @@
  "gepubliceerd": true,
  "status": "gepubliceerd",
  "pogingen": 1,
- "afgemaakt": "2026-12-25T08:39:30.971Z"
+ "afgemaakt": "2026-12-26T08:16:44.789Z"
 }
