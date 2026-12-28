@@ -1,5 +1,5 @@
 {
- "wanneer": "2026-12-27T08:08:19.779Z",
+ "wanneer": "2026-12-28T09:11:32.896Z",
  "gelukt": true,
  "ladder": "server (https://espanol-qbm8.onrender.com/api/admin/llm) · anthropic:claude-sonnet-4-5 voorop",
  "voorraadDagen": null,
@@ -17,8 +17,8 @@
  },
  "versie": "v23.290",
  "klachten": [
-  "tijdsaanduiding gevonden, dus eruit vóór de tegenlezer: s744 (anoche)",
-  "s747: afgekeurd — De zin is wel praktisch toepasbaar en correct Spaans, maar de uitleg is onnauwkeurig: 'olvidó' is hier geen indefinido maar een perfecto simple (voltooid verleden tijd) en de constructie 'se me olvidó' is correct, maar de uitleg over het meewerkend voorwerp is onnodig ingewikkeld voor niveau A2/B1."
+  "tijdsaanduiding gevonden, dus eruit vóór de tegenlezer: s745 (cada día)",
+  "s747: afgekeurd — De zin is wel praktisch toepasbaar, maar het Spaans is niet natuurlijk: 'Se me olvidó la cartera' is correct, maar 'tuve que pedirle al camarero que pagara con el móvil' klinkt onnatuurlijk in een gesprek. Beter: 'Se me olvidó la cartera y tuve que pagar con el móvil' of 'le pedí al camarero pagar con el móvil'."
  ],
  "mis": null,
  "kaalVerloop": [
@@ -35,5 +35,5 @@
  "gepubliceerd": true,
  "status": "gepubliceerd",
  "pogingen": 1,
- "afgemaakt": "2026-12-27T08:18:14.368Z"
+ "afgemaakt": "2026-12-28T09:22:02.709Z"
 }
