@@ -1,5 +1,5 @@
 {
- "wanneer": "2026-12-28T09:11:32.896Z",
+ "wanneer": "2026-12-29T09:07:32.403Z",
  "gelukt": true,
  "ladder": "server (https://espanol-qbm8.onrender.com/api/admin/llm) · anthropic:claude-sonnet-4-5 voorop",
  "voorraadDagen": null,
@@ -17,8 +17,8 @@
  },
  "versie": "v23.290",
  "klachten": [
-  "tijdsaanduiding gevonden, dus eruit vóór de tegenlezer: s745 (cada día)",
-  "s747: afgekeurd — De zin is wel praktisch toepasbaar, maar het Spaans is niet natuurlijk: 'Se me olvidó la cartera' is correct, maar 'tuve que pedirle al camarero que pagara con el móvil' klinkt onnatuurlijk in een gesprek. Beter: 'Se me olvidó la cartera y tuve que pagar con el móvil' of 'le pedí al camarero pagar con el móvil'."
+  "tijdsaanduiding gevonden, dus eruit vóór de tegenlezer: s744 (anoche)",
+  "s747: afgekeurd — De zin is wel praktisch toepasbaar en correct Spaans, maar de uitleg is onnauwkeurig: 'ver' staat niet in de indefinido, maar 'vi' is correct (1e persoon enkelvoud indefinido van 'ver')."
  ],
  "mis": null,
  "kaalVerloop": [
@@ -35,5 +35,5 @@
  "gepubliceerd": true,
  "status": "gepubliceerd",
  "pogingen": 1,
- "afgemaakt": "2026-12-28T09:22:02.709Z"
+ "afgemaakt": "2026-12-29T09:18:11.367Z"
 }
