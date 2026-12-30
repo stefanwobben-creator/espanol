@@ -1,5 +1,5 @@
 {
- "wanneer": "2026-12-29T09:07:32.403Z",
+ "wanneer": "2026-12-30T08:59:03.564Z",
  "gelukt": true,
  "ladder": "server (https://espanol-qbm8.onrender.com/api/admin/llm) · anthropic:claude-sonnet-4-5 voorop",
  "voorraadDagen": null,
@@ -10,15 +10,14 @@
   "nieuweLes": 0
  },
  "geleverd": {
-  "zinnen": 2,
+  "zinnen": 3,
   "toetsjes": 0,
-  "kaal": 2,
+  "kaal": 3,
   "nieuweLes": 0
  },
  "versie": "v23.290",
  "klachten": [
-  "tijdsaanduiding gevonden, dus eruit vóór de tegenlezer: s744 (anoche)",
-  "s747: afgekeurd — De zin is wel praktisch toepasbaar en correct Spaans, maar de uitleg is onnauwkeurig: 'ver' staat niet in de indefinido, maar 'vi' is correct (1e persoon enkelvoud indefinido van 'ver')."
+  "tijdsaanduiding gevonden, dus eruit vóór de tegenlezer: s744 (anoche)"
  ],
  "mis": null,
  "kaalVerloop": [
@@ -26,7 +25,7 @@
    "poging": 1,
    "gemaakt": 4,
    "naZeef": 3,
-   "naKeuring": 2
+   "naKeuring": 3
   }
  ],
  "reden": null,
@@ -35,5 +34,5 @@
  "gepubliceerd": true,
  "status": "gepubliceerd",
  "pogingen": 1,
- "afgemaakt": "2026-12-29T09:18:11.367Z"
+ "afgemaakt": "2026-12-30T09:09:06.547Z"
 }
