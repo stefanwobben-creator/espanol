@@ -1,19 +1,19 @@
 {
- "created_at": "2026-11-20T10:31:38.518Z",
+ "created_at": "2026-12-06T02:53:21.288Z",
  "gram": {
   "genero": {
-   "bd": "2026-11-09",
-   "box": 1,
-   "due": "2026-11-10",
-   "rij": "000000010011",
-   "fout": 35,
+   "bd": "2026-11-23",
+   "box": 0,
+   "due": "2026-11-24",
+   "rij": "000010011000",
+   "fout": 38,
    "goed": 70,
    "half": 0,
-   "dagMis": 0,
-   "laatst": "2026-11-08",
-   "boxVoor": 0,
-   "dagGoed": 1,
-   "rijVoor": "100000001001"
+   "dagMis": 3,
+   "laatst": "2026-11-23",
+   "boxVoor": 1,
+   "dagGoed": 0,
+   "rijVoor": "000000010011"
   },
   "gustar": {
    "bd": "2026-11-07",
@@ -207,18 +207,18 @@
    "dagGoed": 1
   },
   "gustar#0": {
-   "bd": "2026-11-07",
-   "box": 3,
-   "due": "2026-11-15",
-   "rij": "1111",
+   "bd": "2026-12-03",
+   "box": 4,
+   "due": "2026-12-24",
+   "rij": "111111",
    "fout": 0,
-   "goed": 4,
+   "goed": 6,
    "half": 0,
    "dagMis": 0,
    "laatst": "",
-   "boxVoor": 2,
-   "dagGoed": 1,
-   "rijVoor": "111"
+   "boxVoor": 3,
+   "dagGoed": 2,
+   "rijVoor": "1111"
   },
   "gustar#1": {
    "bd": "2026-11-07",
@@ -295,18 +295,18 @@
    "laatst": "2026-08-20"
   },
   "serestar": {
-   "bd": "2026-11-07",
-   "box": 2,
-   "due": "2026-11-08",
-   "rij": "10011100",
-   "fout": 17,
-   "goed": 43,
+   "bd": "2026-11-23",
+   "box": 1,
+   "due": "2026-11-24",
+   "rij": "1001110001",
+   "fout": 18,
+   "goed": 44,
    "half": 0,
-   "dagMis": 2,
-   "laatst": "2026-11-07",
-   "boxVoor": 3,
-   "dagGoed": 0,
-   "rijVoor": "100111"
+   "dagMis": 0,
+   "laatst": "2026-11-21",
+   "boxVoor": 0,
+   "dagGoed": 1,
+   "rijVoor": "100111000"
   },
   "apersonal": {
    "bd": "2026-11-07",
@@ -323,18 +323,18 @@
    "rijVoor": ""
   },
   "perfindef": {
-   "bd": "2026-10-24",
-   "box": 1,
-   "due": "2026-10-25",
-   "rij": "101",
+   "bd": "2026-11-21",
+   "box": 2,
+   "due": "2026-11-24",
+   "rij": "1011",
    "fout": 1,
-   "goed": 13,
+   "goed": 14,
    "half": 0,
    "dagMis": 0,
    "laatst": "2026-10-22",
-   "boxVoor": 0,
+   "boxVoor": 1,
    "dagGoed": 1,
-   "rijVoor": "10"
+   "rijVoor": "101"
   },
   "pronombre": {
    "bd": "2026-09-14",
@@ -351,88 +351,144 @@
    "rijVoor": ""
   },
   "quecual#0": {
-   "bd": "2026-11-20",
+   "bd": "2026-11-23",
    "box": 5,
-   "due": "2027-01-14",
-   "rij": "11111111",
+   "due": "2026-11-24",
+   "rij": "1111111111",
    "fout": 0,
-   "goed": 11,
-   "half": 0,
+   "goed": 13,
+   "half": 1,
    "dagMis": 0,
    "laatst": "",
-   "boxVoor": 4,
+   "boxVoor": 5,
    "dagGoed": 1,
-   "rijVoor": "1111111"
+   "rijVoor": "111111111"
   },
   "quecual#1": {
-   "bd": "2026-11-20",
+   "bd": "2026-11-21",
    "box": 5,
-   "due": "2027-01-14",
-   "rij": "11111111",
+   "due": "2027-01-15",
+   "rij": "111111111",
    "fout": 0,
-   "goed": 12,
+   "goed": 13,
    "half": 0,
    "dagMis": 0,
    "laatst": "",
-   "boxVoor": 4,
+   "boxVoor": 5,
    "dagGoed": 1,
-   "rijVoor": "1111111"
+   "rijVoor": "11111111"
   },
   "quecual#2": {
-   "bd": "2026-11-20",
+   "bd": "2026-11-22",
    "box": 5,
-   "due": "2027-01-14",
-   "rij": "11111111",
+   "due": "2026-11-23",
+   "rij": "1111111111",
    "fout": 0,
+   "goed": 12,
+   "half": 1,
+   "dagMis": 0,
+   "laatst": "",
+   "boxVoor": 5,
+   "dagGoed": 1,
+   "rijVoor": "111111111"
+  },
+  "quecual#3": {
+   "bd": "2026-11-21",
+   "box": 5,
+   "due": "2027-01-15",
+   "rij": "010111111",
+   "fout": 4,
    "goed": 10,
    "half": 0,
    "dagMis": 0,
-   "laatst": "",
-   "boxVoor": 4,
-   "dagGoed": 1,
-   "rijVoor": "1111111"
-  },
-  "quecual#3": {
-   "bd": "2026-11-20",
-   "box": 5,
-   "due": "2027-01-14",
-   "rij": "01011111",
-   "fout": 4,
-   "goed": 9,
-   "half": 0,
-   "dagMis": 0,
    "laatst": "2026-11-07",
-   "boxVoor": 4,
+   "boxVoor": 5,
    "dagGoed": 1,
-   "rijVoor": "0101111"
+   "rijVoor": "01011111"
   },
   "quecual#4": {
-   "bd": "2026-11-20",
+   "bd": "2026-12-03",
    "box": 5,
-   "due": "2027-01-14",
-   "rij": "10011111",
+   "due": "2026-12-04",
+   "rij": "1001111111",
    "fout": 3,
-   "goed": 7,
-   "half": 0,
+   "goed": 9,
+   "half": 1,
    "dagMis": 0,
    "laatst": "2026-11-07",
-   "boxVoor": 4,
+   "boxVoor": 5,
    "dagGoed": 1,
-   "rijVoor": "1001111"
+   "rijVoor": "100111111"
   },
   "reflexivo": {
-   "bd": "2026-10-16",
-   "box": 1,
-   "due": "2026-10-17",
-   "rij": "011100001101",
-   "fout": 19,
+   "bd": "2026-11-23",
+   "box": 0,
+   "due": "2026-11-24",
+   "rij": "111000011010",
+   "fout": 20,
    "goed": 18,
    "half": 0,
+   "dagMis": 1,
+   "laatst": "2026-11-23",
+   "boxVoor": 1,
+   "dagGoed": 0,
+   "rijVoor": "011100001101"
+  },
+  "tuusted#2": {
+   "bd": "2026-11-22",
+   "box": 0,
+   "due": "2026-11-23",
+   "rij": "1",
+   "fout": 0,
+   "goed": 1,
+   "half": 1,
    "dagMis": 0,
-   "laatst": "2026-10-15",
+   "laatst": "",
    "boxVoor": 0,
    "dagGoed": 1,
-   "rijVoor": "01110000110"
+   "rijVoor": ""
+  },
+  "tuusted#3": {
+   "bd": "2026-11-22",
+   "box": 0,
+   "due": "2026-11-23",
+   "rij": "1",
+   "fout": 0,
+   "goed": 1,
+   "half": 1,
+   "dagMis": 0,
+   "laatst": "",
+   "boxVoor": 0,
+   "dagGoed": 1,
+   "rijVoor": ""
+  },
+  "tuusted#4": {
+   "bd": "2026-12-03",
+   "box": 0,
+   "due": "2026-12-04",
+   "rij": "1",
+   "fout": 0,
+   "goed": 1,
+   "half": 1,
+   "dagMis": 0,
+   "laatst": "",
+   "boxVoor": 0,
+   "dagGoed": 1,
+   "rijVoor": ""
+  },
+  "tuusted#6": {
+   "bd": "2026-11-23",
+   "box": 0,
+   "due": "2026-11-24",
+   "rij": "1",
+   "fout": 0,
+   "goed": 1,
+   "half": 1,
+   "dagMis": 0,
+   "laatst": "",
+   "boxVoor": 0,
+   "dagGoed": 1,
+   "rijVoor": ""
   },
   "comparar#0": {
    "bd": "2026-09-18",
@@ -463,18 +519,18 @@
    "rijVoor": ""
   },
   "comparar#2": {
-   "bd": "2026-09-20",
-   "box": 3,
-   "due": "2026-09-28",
-   "rij": "111",
+   "bd": "2026-11-22",
+   "box": 4,
+   "due": "2026-12-13",
+   "rij": "11111",
    "fout": 0,
-   "goed": 4,
+   "goed": 6,
    "half": 0,
    "dagMis": 0,
    "laatst": "",
-   "boxVoor": 2,
-   "dagGoed": 1,
-   "rijVoor": "11"
+   "boxVoor": 3,
+   "dagGoed": 2,
+   "rijVoor": "111"
   },
   "comparar#3": {
    "bd": "2026-09-20",
@@ -607,74 +663,74 @@
    "dagGoed": 1
   },
   "negacion#0": {
-   "bd": "2026-11-20",
-   "box": 3,
-   "due": "2026-11-28",
-   "rij": "111",
+   "bd": "2026-11-21",
+   "box": 4,
+   "due": "2026-12-12",
+   "rij": "1111",
    "fout": 0,
-   "goed": 3,
+   "goed": 4,
    "half": 0,
    "dagMis": 0,
    "laatst": "",
-   "boxVoor": 2,
+   "boxVoor": 3,
    "dagGoed": 1,
-   "rijVoor": "11"
+   "rijVoor": "111"
   },
   "negacion#1": {
-   "bd": "2026-11-20",
-   "box": 3,
-   "due": "2026-11-28",
-   "rij": "111",
+   "bd": "2026-11-21",
+   "box": 4,
+   "due": "2026-12-12",
+   "rij": "1111",
    "fout": 0,
-   "goed": 3,
+   "goed": 4,
    "half": 0,
    "dagMis": 0,
    "laatst": "",
-   "boxVoor": 2,
+   "boxVoor": 3,
    "dagGoed": 1,
-   "rijVoor": "11"
+   "rijVoor": "111"
   },
   "negacion#2": {
-   "bd": "2026-11-20",
-   "box": 3,
-   "due": "2026-11-28",
-   "rij": "111",
+   "bd": "2026-12-03",
+   "box": 5,
+   "due": "2027-01-27",
+   "rij": "111111",
    "fout": 0,
-   "goed": 3,
+   "goed": 6,
    "half": 0,
    "dagMis": 0,
    "laatst": "",
-   "boxVoor": 2,
+   "boxVoor": 4,
    "dagGoed": 1,
-   "rijVoor": "11"
+   "rijVoor": "11111"
   },
   "negacion#3": {
-   "bd": "2026-11-20",
-   "box": 3,
-   "due": "2026-11-28",
-   "rij": "111",
+   "bd": "2026-11-21",
+   "box": 4,
+   "due": "2026-12-12",
+   "rij": "1111",
    "fout": 0,
-   "goed": 3,
+   "goed": 4,
    "half": 0,
    "dagMis": 0,
    "laatst": "",
-   "boxVoor": 2,
+   "boxVoor": 3,
    "dagGoed": 1,
-   "rijVoor": "11"
+   "rijVoor": "111"
   },
   "negacion#4": {
-   "bd": "2026-11-20",
-   "box": 2,
-   "due": "2026-11-23",
-   "rij": "011",
+   "bd": "2026-11-21",
+   "box": 3,
+   "due": "2026-11-29",
+   "rij": "0111",
    "fout": 1,
-   "goed": 2,
+   "goed": 3,
    "half": 0,
    "dagMis": 0,
    "laatst": "2026-11-14",
-   "boxVoor": 1,
+   "boxVoor": 2,
    "dagGoed": 1,
-   "rijVoor": "01"
+   "rijVoor": "011"
   },
   "negacion#5": {
    "bd": "2026-11-19",
@@ -738,7 +794,7 @@
    "due": "2026-11-20",
    "rij": "111111",
    "fout": 0,
-   "goed": 6,
+   "goed": 7,
    "half": 0,
    "dagMis": 0,
    "laatst": "",
@@ -746,13 +802,27 @@
    "dagGoed": 5,
    "rijVoor": "1"
   },
+  "serestar#1": {
+   "bd": "2026-11-22",
+   "box": 1,
+   "due": "2026-11-23",
+   "rij": "1111",
+   "fout": 0,
+   "goed": 5,
+   "half": 0,
+   "dagMis": 0,
+   "laatst": "",
+   "boxVoor": 0,
+   "dagGoed": 4,
+   "rijVoor": ""
+  },
   "serestar#2": {
    "bd": "2026-11-14",
    "box": 1,
    "due": "2026-11-15",
    "rij": "111111",
    "fout": 0,
-   "goed": 6,
+   "goed": 8,
    "half": 0,
    "dagMis": 0,
    "laatst": "",
@@ -761,18 +831,18 @@
    "rijVoor": "1"
   },
   "serestar#3": {
-   "bd": "2026-11-07",
-   "box": 0,
-   "due": "2026-11-08",
-   "rij": "111111",
-   "fout": 0,
-   "goed": 6,
+   "bd": "2026-11-23",
+   "box": 1,
+   "due": "2026-11-24",
+   "rij": "1111111011",
+   "fout": 1,
+   "goed": 11,
    "half": 0,
-   "dagMis": 0,
-   "laatst": "",
+   "dagMis": 1,
+   "laatst": "2026-11-23",
    "boxVoor": 0,
-   "dagGoed": 5,
-   "rijVoor": "1"
+   "dagGoed": 3,
+   "rijVoor": "111111"
   },
   "serestar#4": {
    "bd": "2026-10-31",
@@ -780,7 +850,7 @@
    "due": "2026-11-01",
    "rij": "111",
    "fout": 0,
-   "goed": 3,
+   "goed": 5,
    "half": 0,
    "dagMis": 0,
    "laatst": "",
@@ -789,18 +859,18 @@
    "rijVoor": "1"
   },
   "indefimperf": {
-   "bd": "2026-11-08",
-   "box": 4,
-   "due": "2026-11-29",
-   "rij": "01111",
+   "bd": "2026-12-03",
+   "box": 5,
+   "due": "2027-01-27",
+   "rij": "011111",
    "fout": 22,
-   "goed": 43,
+   "goed": 44,
    "half": 0,
    "dagMis": 0,
    "laatst": "2026-09-22",
-   "boxVoor": 3,
+   "boxVoor": 4,
    "dagGoed": 1,
-   "rijVoor": "0111"
+   "rijVoor": "01111"
   },
   "pronombre#0": {
    "bd": "2026-09-14",
@@ -921,18 +991,18 @@
    "rijVoor": "1111111"
   },
   "reflexivo#1": {
-   "bd": "2026-10-14",
-   "box": 3,
-   "due": "2026-10-22",
-   "rij": "110111",
+   "bd": "2026-11-22",
+   "box": 4,
+   "due": "2026-12-13",
+   "rij": "11011111",
    "fout": 1,
-   "goed": 5,
+   "goed": 7,
    "half": 0,
    "dagMis": 0,
    "laatst": "2026-09-26",
-   "boxVoor": 2,
-   "dagGoed": 1,
-   "rijVoor": "11011"
+   "boxVoor": 3,
+   "dagGoed": 2,
+   "rijVoor": "110111"
   },
   "reflexivo#2": {
    "bd": "2026-10-16",
@@ -1227,17 +1297,87 @@
    "rijVoor": ""
   },
   "concordancia#1": {
-   "bd": "2026-10-31",
+   "bd": "2026-11-22",
+   "box": 3,
+   "due": "2026-11-30",
+   "rij": "11111111111",
+   "fout": 0,
+   "goed": 12,
+   "half": 0,
+   "dagMis": 0,
+   "laatst": "",
+   "boxVoor": 2,
+   "dagGoed": 5,
+   "rijVoor": "111111"
+  },
+  "concordancia#2": {
+   "bd": "2026-12-03",
    "box": 2,
-   "due": "2026-11-03",
+   "due": "2026-12-06",
    "rij": "111111",
    "fout": 0,
-   "goed": 7,
+   "goed": 6,
    "half": 0,
    "dagMis": 0,
    "laatst": "",
    "boxVoor": 1,
-   "dagGoed": 6,
+   "dagGoed": 5,
+   "rijVoor": "1"
+  },
+  "saberconocer#0": {
+   "bd": "2026-11-23",
+   "box": 0,
+   "due": "2026-11-24",
+   "rij": "1",
+   "fout": 0,
+   "goed": 1,
+   "half": 1,
+   "dagMis": 0,
+   "laatst": "",
+   "boxVoor": 0,
+   "dagGoed": 1,
+   "rijVoor": ""
+  },
+  "saberconocer#1": {
+   "bd": "2026-12-03",
+   "box": 0,
+   "due": "2026-12-04",
+   "rij": "1",
+   "fout": 0,
+   "goed": 1,
+   "half": 1,
+   "dagMis": 0,
+   "laatst": "",
+   "boxVoor": 0,
+   "dagGoed": 1,
+   "rijVoor": ""
+  },
+  "saberconocer#2": {
+   "bd": "2026-12-03",
+   "box": 0,
+   "due": "2026-12-04",
+   "rij": "1",
+   "fout": 0,
+   "goed": 1,
+   "half": 1,
+   "dagMis": 0,
+   "laatst": "",
+   "boxVoor": 0,
+   "dagGoed": 1,
+   "rijVoor": ""
+  },
+  "saberconocer#3": {
+   "bd": "2026-11-23",
+   "box": 0,
+   "due": "2026-11-24",
+   "rij": "1",
+   "fout": 0,
+   "goed": 1,
+   "half": 1,
+   "dagMis": 0,
+   "laatst": "",
+   "boxVoor": 0,
+   "dagGoed": 1,
    "rijVoor": ""
   },
   "gustarfamilie#0": {
@@ -1279,12 +1419,12 @@
  },
  "gezien": {
   "chat": {
-   "l": "2026-11-14",
-   "n": 22
+   "l": "2026-12-03",
+   "n": 25
   },
   "lezen": {
-   "l": "2026-11-19",
-   "n": 64
+   "l": "2026-12-03",
+   "n": 67
   },
   "steun": {
    "l": "2026-08-31",
@@ -1299,20 +1439,20 @@
    "n": 8
   },
   "lessen": {
-   "l": "2026-11-19",
-   "n": 216
+   "l": "2026-12-05",
+   "n": 227
   },
   "musica": {
    "l": "2026-08-31",
    "n": 14
   },
   "perfil": {
-   "l": "2026-11-19",
-   "n": 99
+   "l": "2026-12-04",
+   "n": 102
   },
   "gramles": {
-   "l": "2026-11-20",
-   "n": 203
+   "l": "2026-12-03",
+   "n": 228
   },
   "oefenen": {
    "l": "2026-11-09",
@@ -1327,8 +1467,8 @@
    "n": 7
   },
   "woorden": {
-   "l": "2026-11-20",
-   "n": 140
+   "l": "2026-12-05",
+   "n": 145
   },
   "spel:les": {
    "l": "2026-08-31",
@@ -1347,20 +1487,20 @@
    "n": 1
   },
   "toetsjes": {
-   "l": "2026-11-20",
-   "n": 60
+   "l": "2026-12-03",
+   "n": 64
   },
   "vertalen": {
-   "l": "2026-11-19",
-   "n": 46
+   "l": "2026-11-23",
+   "n": 48
   },
   "gramlezen": {
    "l": "2026-10-31",
    "n": 49
   },
   "speeltuin": {
-   "l": "2026-11-19",
-   "n": 131
+   "l": "2026-11-23",
+   "n": 135
   },
   "spel:adiv": {
    "l": "2026-09-04",
@@ -1387,16 +1527,16 @@
    "n": 3
   },
   "voortgang": {
-   "l": "2026-11-07",
-   "n": 96
+   "l": "2026-11-20",
+   "n": 97
   },
   "spel:kruis": {
    "l": "2026-09-02",
    "n": 4
   },
   "spiekbrief": {
-   "l": "2026-11-20",
-   "n": 167
+   "l": "2026-12-03",
+   "n": 188
   },
   "spel:letras": {
    "l": "2026-09-22",
@@ -1412,6 +1552,6 @@
   }
  },
  "lessenAf": 12,
- "geleerd": 2105,
- "txp": 36527
+ "geleerd": 2168,
+ "txp": 37313
 }

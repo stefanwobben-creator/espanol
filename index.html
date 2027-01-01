@@ -1625,7 +1625,7 @@ function vroegVraag(){
 
 <script>
 "use strict";
-var APP_VERSIE = "v23.289";
+var APP_VERSIE = "v23.291";
 /* ================= CONTENT · BATCH 1 (hoofdstuk: El español y tú + Frida Kahlo) ================= */
 var BATCH = "batch-1";
 
@@ -15066,6 +15066,9 @@ var VERBOS_PASADO = {
   venir:     {i:["vine","viniste","vino","vinimos","vinisteis","vinieron"], part:"venido"},
   dar:       {i:["di","diste","dio","dimos","disteis","dieron"], part:"dado"},
   ver:       {i:["vi","viste","vio","vimos","visteis","vieron"], part:"visto"},
+  /* v23.291: caber hoort bij de sterke en stond er nog niet in. Hij kwam mee met de leeswoorden
+     (v23.272) en had daarmee wel een presente maar geen verleden tijd. */
+  caber:    {i:["cupe","cupiste","cupo","cupimos","cupisteis","cupieron"], part:"cabido"},
   jugar:     {i:["jugu\u00e9","jugaste","jug\u00f3","jugamos","jugasteis","jugaron"], part:"jugado"},
   pedir:     {i:["ped\u00ed","pediste","pidi\u00f3","pedimos","pedisteis","pidieron"], part:"pedido"},
   dormir:    {i:["dorm\u00ed","dormiste","durmi\u00f3","dormimos","dormisteis","durmieron"], part:"dormido"},
@@ -15359,11 +15362,86 @@ function conjImperfecto(v, p){
   var u = CONJ_IMPERF_UIT[g === "ar" ? "ar" : "er"];   // -er en -ir vallen hier samen
   return v.inf.slice(0, -2) + u[p];
 }
+/* ================= HET INDEFINIDO WORDT UITGEREKEND (v23.291) =================
+
+   Gemeten: VERBOS telt 68 werkwoorden, VERBOS_PASADO 33. In de verleden tijd bestond dus de helft
+   van Stefans woordenschat niet, en conjHeeftTijd() liet precies die 33 door. Hij oefende elke dag
+   dezelfde drieendertig.
+
+   Het imperfecto doet het al jaren anders en goed: uitrekenen, met drie uitzonderingen. Dit doet
+   hetzelfde. De sterke vormen blijven in VERBOS_PASADO staan, want die zijn niet af te leiden; al
+   het andere volgt uit de infinitief en uit het presente dat er toch al staat.
+
+   De klinkerwissel van de derde persoon (sintio, durmio, siguio) wordt niet opgeschreven maar
+   AFGELEZEN: wisselt het werkwoord in het presente van klinker en eindigt het op -ir, dan wisselt
+   hij hier ook. Datzelfde feit stuurt al de rijen van Rompecabezas. Een -ar- of -er-werkwoord doet
+   het juist niet (perder wordt perdio, niet pirdio), en dat is precies het soort ding dat je met een
+   tweede lijst een keer verkeerd opschrijft.
+
+   De proef staat in pw-indefreken.js en is de strengste die er was: voor de twintig handgeschreven
+   rijen die regelmatig zijn moet deze regel exact hetzelfde opleveren. */
+var CONJ_INDEF_UIT = {
+  ar: ["\u00e9", "aste", "\u00f3", "amos", "asteis", "aron"],
+  er: ["\u00ed", "iste", "i\u00f3", "imos", "isteis", "ieron"],
+  ir: ["\u00ed", "iste", "i\u00f3", "imos", "isteis", "ieron"]
+};
+/* De spellingwissel van yo: de klank blijft, de letter verandert. busque, llegue, empece. */
+function conjIndefStamYo(stam){
+  if(/c$/.test(stam)) return stam.slice(0, -1) + "qu";
+  if(/g$/.test(stam)) return stam + "u";
+  if(/z$/.test(stam)) return stam.slice(0, -1) + "c";
+  return stam;
+}
+/* Wisselt dit werkwoord in het presente van klinker? Afgelezen uit zijn eigen vormen, accenten
+   weggedacht: prohibir schrijft proh\u00edbo en dat is een klemtoon, geen wissel. */
+function conjWisseltInPresente(v){
+  var stam = String(v.inf || "").slice(0, -2);
+  var yo = String((v.presente || [])[0] || "");
+  if(!stam || !yo) return false;
+  var yoStam = yo.replace(/o$/, "");
+  return stripAcc(stam) !== stripAcc(yoStam);
+}
+/* De derde persoon van een wisselend -ir-werkwoord: de laatste e van de stam wordt i, de laatste o
+   wordt u. De LAATSTE, want seguir heeft een u achter de g staan die niets met de wissel te maken
+   heeft (segu wordt sigu en niet segi). */
+function conjIndefStamDerde(stam){
+  var i = Math.max(stam.lastIndexOf("e"), stam.lastIndexOf("o"));
+  if(i === -1) return stam;
+  return stam.slice(0, i) + (stam.charAt(i) === "e" ? "i" : "u") + stam.slice(i + 1);
+}
+function conjIndefinido(v, p){
+  var tab = VERBOS_PASADO[v.inf];
+  if(tab && tab.i) return tab.i[p];          // de tabel wint: daar staan de sterke
+  var inf = String(v.inf || "");
+  var groep = inf.slice(-2);
+  var uit = CONJ_INDEF_UIT[groep];
+  if(!uit) return (v.presente || [])[p];     // geen werkwoord om mee te rekenen
+  var stam = inf.slice(0, -2);
+  var e = uit[p];
+  if(p === 0 && groep === "ar") return conjIndefStamYo(stam) + e;
+  /* De i van leer krijgt een accent. Staat er een a, e of o voor, dan zou "ei" een tweeklank
+     worden en dat is het niet: leiste is twee lettergrepen en leiste drie. Na een u juist niet,
+     want daar is het wel een tweeklank (construiste). Zonder deze regel wijkt de rekenregel af van
+     de handgeschreven rij van leer, en dat is hoe hij gevonden is. */
+  if(groep !== "ar" && /[aeo]$/.test(stam) && (p === 1 || p === 3 || p === 4)){
+    return stam + e.replace(/^i/, "\u00ed");
+  }
+  if(p === 2 || p === 5){
+    // de y van leer: een stam die op een klinker eindigt bij -er of -ir, maar niet de u van gu of qu
+    if(groep !== "ar" && /[aeiou]$/.test(stam) && !/[gq]u$/.test(stam)){
+      return stam + e.replace(/^i/, "y");
+    }
+    if(groep === "ir" && conjWisseltInPresente(v)) return conjIndefStamDerde(stam) + e;
+  }
+  return stam + e;
+}
 function conjVorm(v, p, t){
   if(t === "subjuntivo"){ var sv = VERBOS_SUBJ[v.inf]; if(sv) return sv[p]; return v.presente[p]; }
   if(t === "imperfecto") return conjImperfecto(v, p);
   var d = VERBOS_PASADO[v.inf];
-  if(t === "indefinido" && d) return d.i[p];
+  /* v23.291: uitgerekend in plaats van opgezocht. conjIndefinido() leest de tabel eerst, dus de
+     sterke vormen veranderen niet. */
+  if(t === "indefinido") return conjIndefinido(v, p);
   if(t === "perfecto" && d) return HABER_PRES[p] + " " + d.part;
   return v.presente[p];
 }
@@ -15451,7 +15529,10 @@ function cjMeerkeuzeOpties(v, p, t){
    werkwoord daar niet in, dan zou conjVorm terugvallen op het presente en dus een fout antwoord
    als juist rekenen. */
 function conjHeeftTijd(v, t){
-  if(t === "presente" || t === "imperfecto") return true;
+  /* v23.291: het indefinido staat hier nu bij, om dezelfde reden als het imperfecto: hij wordt
+     uitgerekend, dus elk werkwoord dat de app kent heeft er een. Het perfecto niet: dat heeft een
+     voltooid deelwoord nodig en die staan alleen in de tabel. */
+  if(t === "presente" || t === "imperfecto" || t === "indefinido") return true;
   var tabel = (t === "subjuntivo") ? VERBOS_SUBJ : VERBOS_PASADO;
   return !!tabel[v.inf];
 }
@@ -15470,7 +15551,88 @@ function conjVerbPool(t){
 function conjAlleVerbs(t){
   return VERBOS.filter(function(v){ return conjHeeftTijd(v, t); });
 }
+/* ================= WANNEER GEBRUIK JE DEZE VORM? (v23.290) =================
+
+   Stefan, 1 januari: "bij vamos voer ik nu iedere dag preterito fuerte in van estar, die ken ik wel
+   maar ik weet niet wanneer ik die moet toepassen want dat staat er niet."
+
+   Hij heeft gelijk en het stond al in het bestand. CONJ_TIEMPOS draagt per tijd een veld `doet`, en
+   BROK_SIGNAAL draagt de acht signaalwoorden. Allebei kwamen ze alleen langs in de
+   grammatica-wizard. Gemeten in zijn snapshot van 6 december: het onderwerp indefimperf heeft over
+   al zijn patroondoosjes samen negen antwoorden. Negen, over precies deze keuze.
+
+   De twee verleden tijden zijn elkaars tweeling: de een betekent niets zonder de ander. Dus staan
+   ze naast elkaar, met zijn eigen werkwoord en zijn eigen persoon, want die heeft de app op dat
+   moment toch al in handen. */
+var CJ_TWEELING = {indefinido:"imperfecto", imperfecto:"indefinido"};
+/* De signaalwoorden per tijd, uit BROK_SIGNAAL. Eén lijst, twee lezers: een tweede lijst hier zou
+   na één aanvulling iets anders zeggen dan de grammaticales, en dan heeft de app twee meningen. */
+function cjSignalen(t){
+  var s = (t === "imperfecto") ? "a" : "g";
+  var uit = [];
+  try {
+    BROK_SIGNAAL.forEach(function(x){ if(x.s === s) uit.push(x); });
+  } catch(e){ uit = []; }
+  return uit;
+}
+function cjWanneerHtml(v, p, t){
+  var ander = CJ_TWEELING[t];
+  if(!ander) return "";
+  var deze = "", tegen = "";
+  try { deze = conjVorm(v, p, t); tegen = conjVorm(v, p, ander); } catch(e){ return ""; }
+  if(!deze || !tegen || stripAcc(norm(deze)) === stripAcc(norm(tegen))) return "";
+  function regel(vorm, tijd, dik){
+    var info = conjTiempo(tijd) || {};
+    var sein = cjSignalen(tijd).slice(0, 3).map(function(x){ return x.es; }).join(" \u00b7 ");
+    return "<div style='display:flex; gap:8px; align-items:baseline; margin:3px 0'>"+
+      "<b style='min-width:5.5em'>"+(dik ? vorm : "<span style='font-weight:400'>"+vorm+"</span>")+"</b>"+
+      "<span style='font-size:.82rem'><i>"+sein+"</i><br>"+ct(info.doet, info.doetEn)+"</span></div>";
+  }
+  return "<div class='card' style='margin-top:8px; text-align:left'>"+
+    "<span class='kicker'>"+ct("Wanneer gebruik je welke?","When do you use which?")+"</span>"+
+    regel(deze, t, true)+
+    regel(tegen, ander, false)+
+    "</div>";
+}
+/* ================= EN TWEE KEER PER RONDE VRAAGT HIJ HET (v23.290) =================
+
+   Lezen dat estuve bij ayer hoort is niet hetzelfde als het kiezen, en alleen het tweede is te
+   meten. Opgave 4 en 8 van de tien zijn daarom geen vormvraag maar een keuzevraag: een
+   signaalwoord, en de twee vormen van hetzelfde werkwoord als knoppen.
+
+   Er komt geen tweede nakijker aan te pas. Het juiste antwoord is conjVorm(werkwoord, persoon, de
+   tijd die bij dat signaalwoord hoort), en dat is precies wat checkConjugador() al vergelijkt. Deze
+   opgave draagt alleen een andere kop en een vaste optielijst.
+
+   Alleen in een fase die in een verleden tijd staat. In het presente bestaat de keuze niet, en een
+   vraag stellen die maar één antwoord kan hebben is geen vraag. */
+var CJ_KEUZE_OP = [3, 7];
+function cjKeuzeOpgave(){
+  if(!conjRonde || CJ_KEUZE_OP.indexOf(conjRonde.n) === -1) return null;
+  var t = conjTiempoActief();
+  if(!CJ_TWEELING[t]) return null;
+  var pool = [], pers = [];
+  try { pool = conjVerbPool(t); pers = conjPersonen(); } catch(e){ return null; }
+  if(!pool.length || !pers.length) return null;
+  var kand = geschud(cjSignalen(t).concat(cjSignalen(CJ_TWEELING[t])));
+  for(var i = 0; i < kand.length; i++){
+    var s = kand[i];
+    var doel = (s.s === "a") ? "imperfecto" : "indefinido";
+    var tegen = CJ_TWEELING[doel];
+    var verb = pool[Math.floor(Math.random()*pool.length)];
+    var p = pers[Math.floor(Math.random()*pers.length)];
+    var a = "", b = "";
+    try { a = conjVorm(verb, p, doel); b = conjVorm(verb, p, tegen); } catch(e){ continue; }
+    if(!a || !b || stripAcc(norm(a)) === stripAcc(norm(b))) continue;
+    return {verb:verb, p:p, t:doel,
+            keuze:{sein:s.es, w:s.w, wEn:s.wEn, opties:geschud([a, b])}};
+  }
+  return null;
+}
 function pickConjugacion(){
+  var keuze = null;
+  try { keuze = cjKeuzeOpgave(); } catch(e){ keuze = null; }
+  if(keuze) return keuze;
   var t = conjTiempoActief();
   var pool = conjVerbPool(t);
   var pers = conjPersonen();
@@ -16537,15 +16699,29 @@ function renderFunConjugadorDrill(){
   var inFlowCjR = !!(lesFlow && lesFlow.stap === "produceren" && lesFlow.gekozenSpel === "conj");
   var html = (inFlowCjR ? lesFlowBannerHtml() : "")+"<h2>Conjugador 🎯</h2>"+
     "<span class='kicker' id='cjKicker'>" + conjugadorKickerTekst() + "</span>"+
-    "<p class='muted'>" + fx("cjIntro") + "</p>"+
-    conjFaseKaartHtml()+
+    /* v23.290: bij een keuzevraag gaat de fasekaart eraf, en met reden. Die kaart noemt de tijd van
+       de FASE waar je staat ("pretérito indefinido"), en het juiste antwoord hoort bij het
+       signaalwoord van deze vraag. Dat is in bijna de helft van de trekkingen de andere tijd, dus
+       de kaart zou of het antwoord verklappen of ernaast zitten. Allebei is erger dan hem even
+       wegdoen. De intro gaat om dezelfde reden mee: "typ de juiste vervoeging" klopt hier niet. */
+    (c.keuze
+      ? "<p class='muted'>" + ct("Je kent de vorm. Hoort hij hier?",
+                                 "You know the form. Does it belong here?") + "</p>"
+      : "<p class='muted'>" + fx("cjIntro") + "</p>" + conjFaseKaartHtml())+
     "<div class='card' style='text-align:center; margin:10px 0'>"+
       "<p class='muted' style='margin:0 0 2px'>"+v.inf+" <span style='font-weight:400'>("+conjGloss(v)+")</span></p>"+
-      "<p class='big' style='margin:4px 0'>"+CONJ_PRONOMBRES[c.p]+"</p>"+
+      /* v23.290: bij een keuzevraag staat het SIGNAALWOORD op de kaart en de naam van de tijd juist
+         niet, want die naam is het antwoord. De persoon blijft staan, kleiner: je moet nog steeds
+         weten welke van de twee vormen bij deze persoon hoort. */
+      (c.keuze
+        ? "<p class='big' style='margin:4px 0'>"+c.keuze.sein+" ___</p>"+
+          "<p class='muted' style='margin:0'><b>"+ct("Welke verleden tijd hoort hier?","Which past tense belongs here?")+"</b></p>"+
+          "<p class='muted' style='margin:0; font-size:0.82rem'>"+CONJ_PRONOMBRES[c.p]+"</p>"
+        : "<p class='big' style='margin:4px 0'>"+CONJ_PRONOMBRES[c.p]+"</p>"+
       /* id bewust NIET cjTiempo: dat was de id van de oude losse tijdknoppenrij, en pw-conjfase
          bewaakt dat die weg blijft ("de fase is de tijdkeuze"). Die check hoort te blijven staan. */
       "<p class='muted' style='margin:0' id='cjTiempoEs'><b>"+conjTiempoLabel(tR)+"</b></p>"+
-      "<p class='muted' style='margin:0; font-size:0.82rem' id='cjTiempoNl'>"+ct(conjTiempo(tR) ? conjTiempo(tR).nl : "", conjTiempo(tR) ? conjTiempo(tR).en : "")+"</p>"+
+      "<p class='muted' style='margin:0; font-size:0.82rem' id='cjTiempoNl'>"+ct(conjTiempo(tR) ? conjTiempo(tR).nl : "", conjTiempo(tR) ? conjTiempo(tR).en : "")+"</p>")+
     "</div>"+
     "<div id='cjBody'></div>";
   el.innerHTML = html;
@@ -16554,17 +16730,19 @@ function renderFunConjugadorDrill(){
 }
 function renderConjugadorBody(){
   var c = conjIdx, v = c.verb, t = c.t || "presente";
-  var modus = cjHuidigeModus(v, c.p, t);
+  /* v23.290: een keuzevraag is altijd meerkeuze, en heeft geen schuifje. Zelf intypen zou de vraag
+     veranderen in "schrijf de vorm op", en dat is juist de vraag die hij al kan. */
+  var modus = c.keuze ? "makkelijk" : cjHuidigeModus(v, c.p, t);
   var el = document.getElementById("cjBody");
   if(!el) return;
-  var html = moeilijkModusHtml("cjModus", modus);
+  var html = c.keuze ? "" : moeilijkModusHtml("cjModus", modus);
   var mk = cjMkStaat(v, c.p, t);
   var goedeVorm = conjVorm(v, c.p, t);
   // na het antwoord wordt de skip-knop de duidelijke doorgaan-knop
   var skipKlasse = mk.beantwoord ? "primary" : "ghost";
   var skipLabel = fx("cjSkip") + (mk.beantwoord ? " \u2192" : "");
   if(modus === "makkelijk"){
-    if(!mk.opties) mk.opties = cjMeerkeuzeOpties(v, c.p, t);
+    if(!mk.opties) mk.opties = c.keuze ? c.keuze.opties.slice() : cjMeerkeuzeOpties(v, c.p, t);
     html += "<div style='display:flex; flex-direction:column; gap:8px' id='cjOpties'>"+
       mk.opties.map(function(o){
         // v19.46: het antwoord wordt in de optie zelf gemarkeerd (juist = groenblauw met \u2713,
@@ -16724,6 +16902,13 @@ function checkConjugador(){
   } else {
     conjRonde.streak = 0;
   }
+  /* v23.290: en dan de tweeling eronder, met zijn eigen werkwoord. Na het antwoord en niet ervoor:
+     uitleg vlak vóór de vraag meet of je net gelezen hebt en niet of je het weet (Kornell en Bjork,
+     en dezelfde reden waarom de drill sinds v23.261 niet meetelt voor het doosje). */
+  if(c.keuze){
+    html += "<p class='muted' style='margin-top:6px'>"+ct(c.keuze.w, c.keuze.wEn || c.keuze.w)+"</p>";
+  }
+  try { html += cjWanneerHtml(v, c.p, t); } catch(e){}
   // v19.68: dit antwoord telt mee voor de fase waar je staat. De viering hangt bewust aan het antwoord
   // zelf en niet aan het einde van de ronde: Fogg's punt is dat een viering direct moet volgen op het
   // gedrag, anders koppelt je hoofd hem er niet aan. Geen toast erbij, want twee signalen tegelijk

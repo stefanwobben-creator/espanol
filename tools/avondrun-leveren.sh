@@ -69,6 +69,34 @@ leveren() {
     cp -R "$WORTEL/$PAD" "$BEWAAR/$(dirname "$PAD")/"
   done
 
+  # v23.290: EN DE LADING VAN INDEX.HTML HOORT DAAR OOK BIJ, OOK AL STAAT HIJ NIET IN DE LIJST.
+  #
+  # Wat hier een week misging. Stap 3 hieronder past "$BEWAAR/tools/curriculum-lading.json" toe,
+  # maar de aanroeper in curriculum.yml geeft dat pad niet mee, dus de lus hierboven zette het nooit
+  # apart. De toepasser kreeg een bestand dat niet bestaat, eindigde op 2 ("niets toe te passen"),
+  # en 2 gold als goed. Resultaat: elke nacht groen, hartslag "gepubliceerd", de mp3's op main, en
+  # geen enkele zin. De nachtwacht vond het op 25 december en meldde het daarna elke nacht opnieuw.
+  #
+  #     Een stap die zijn eigen invoer niet apart zet, hangt af van wie hem aanroept.
+  #
+  # Dus zet hij hem nu zelf apart, en weet hij of hij er is. De stap in curriculum.yml draait alleen
+  # als er een reparatie te leveren valt, dus index.html zonder lading is geen stille dag maar een
+  # fout, en die hoort hardop.
+  INDEXMEE=0
+  for PAD in "$@"; do
+    [ "$PAD" = "index.html" ] && INDEXMEE=1
+  done
+  if [ "$INDEXMEE" = "1" ]; then
+    if [ -s "$WORTEL/tools/curriculum-lading.json" ]; then
+      mkdir -p "$BEWAAR/tools"
+      cp "$WORTEL/tools/curriculum-lading.json" "$BEWAAR/tools/curriculum-lading.json"
+    else
+      echo "::warning::index.html staat in de levering maar tools/curriculum-lading.json ontbreekt of is leeg; er valt niets toe te passen"
+      rm -rf "$BEWAAR"
+      return 1
+    fi
+  fi
+
   N=1
   while [ "$N" -le "$POGINGEN" ]; do
     UIT=$(
@@ -106,8 +134,11 @@ leveren() {
           # versie.txt hoort hier niet bij: die wordt door dezelfde stap geschreven.
           node tools/curriculum-toepassen.js "$BEWAAR/tools/curriculum-lading.json"
           TCODE=$?
-          # 2 betekent "niets toe te passen", en dat is geen mislukking.
-          [ "$TCODE" = "0" ] || [ "$TCODE" = "2" ] || exit 1
+          # v23.290: hier stond dat 2 ("niets toe te passen") ook goed was. Dat klopte zolang niemand
+          # wist of er een lading lag. Nu weten we het wel: zonder lading zijn we hierboven al
+          # gestopt, dus 2 betekent hier dat de toepasser de lading niet heeft genomen. Dat is de
+          # stille mislukking waar deze ronde over gaat, en die hoort een rode run te zijn.
+          [ "$TCODE" = "0" ] || exit 1
         elif [ "$PAD" = "versie.txt" ]; then
           :
         else
@@ -213,26 +244,62 @@ zelftest() {
   # echte index.html nodig, die hier niet staat. Vandaar een stukje dat opschrijft dát het is
   # aangeroepen en met 2 eindigt ("niets toe te passen"). Wat hier telt: main houdt de index.html
   # van de andere schrijver.
+  # v23.290: DRIE GEVALLEN IN PLAATS VAN EEN, WANT HET ENE WAS JUIST HET KAPOTTE.
+  #
+  # Hier stond precies één proef: een toepasser-stukje dat altijd 2 teruggeeft, en de eis dat de
+  # levering dan slaagt. Dat is letterlijk de bug van 25 december, vastgelegd als gewenst gedrag.
+  # Zolang die proef groen stond kon geen enkele nacht deze fout melden.
+  #
+  #     Een proef die de stille mislukking als uitkomst vastlegt, bewaakt de mislukking.
   mkdir -p "$W/run/tools"
-  printf '%s\n' '#!/usr/bin/env node' \
-    'require("fs").writeFileSync(process.env.PROEF_SPOOR, "aangeroepen");' \
-    'process.exit(2);' > "$W/run/tools/curriculum-toepassen.js"
   SPOOR="$W/toepassen-aangeroepen"
-  rm -f "$SPOOR"
   (cd "$W/main-kant" && echo "van de andere schrijver" > index.html && git add -A && \
      git commit -qm "andere schrijver raakt index.html aan" && git push -q origin HEAD:main)
   echo "wat de bot vannacht schreef" > "$W/run/index.html"
   echo "v99.99" > "$W/run/versie.txt"
+
+  # GEVAL 1: index.html in de levering, geen lading. Dit is de nacht van 25 december tot nu.
+  rm -f "$SPOOR" "$W/run/tools/curriculum-lading.json"
+  printf '%s\n' '#!/usr/bin/env node' \
+    'require("fs").writeFileSync(process.env.PROEF_SPOOR, "aangeroepen");' \
+    'process.exit(2);' > "$W/run/tools/curriculum-toepassen.js"
+  (cd "$W/run" && WORTEL="$W/run" PROEF_SPOOR="$SPOOR" POGINGEN=1 \
+     sh "$WORTEL_SCRIPT" "proef: index zonder lading" index.html versie.txt tools/avondrun-hart.json >/dev/null 2>&1)
+  [ "$?" != "0" ]
+  ok "$?" "index.html zonder lading is een FOUT en geen groene nacht"
+  [ ! -f "$SPOOR" ]
+  ok "$?" "CONTROLE: en de toepasser is dan niet eens aangeroepen"
+
+  # GEVAL 2: met een lading, en een toepasser die hem neemt. Dit is de goede nacht.
+  echo '{"zinnen":[]}' > "$W/run/tools/curriculum-lading.json"
+  rm -f "$SPOOR"
+  printf '%s\n' '#!/usr/bin/env node' \
+    'const fs = require("fs");' \
+    'fs.writeFileSync(process.env.PROEF_SPOOR, fs.readFileSync(process.argv[2], "utf8"));' \
+    'fs.writeFileSync("index.html", "van de andere schrijver, plus de zinnen van vannacht");' \
+    'process.exit(0);' > "$W/run/tools/curriculum-toepassen.js"
   (cd "$W/run" && WORTEL="$W/run" PROEF_SPOOR="$SPOOR" POGINGEN=3 \
      sh "$WORTEL_SCRIPT" "proef: index als lading" index.html versie.txt tools/avondrun-hart.json >/dev/null 2>&1)
-  ok "$?" "de levering slaagt met index.html erbij"
-  [ -f "$SPOOR" ]
-  ok "$?" "de lading wordt toegepast in plaats van het bestand gekopieerd"
+  ok "$?" "de levering slaagt met index.html en een lading erbij"
+  [ "$(cat "$SPOOR" 2>/dev/null)" = '{"zinnen":[]}' ]
+  ok "$?" "en de toepasser krijgt de LADING van deze run te zien, niet een pad dat niet bestaat"
   (cd "$W/main-kant" && git fetch -q origin main && git reset --hard -q FETCH_HEAD)
-  [ "$(cat "$W/main-kant/index.html" 2>/dev/null)" = "van de andere schrijver" ]
-  ok "$?" "CONTROLE: main houdt de index.html van de andere schrijver, niet die van de run"
+  [ "$(cat "$W/main-kant/index.html" 2>/dev/null)" = "van de andere schrijver, plus de zinnen van vannacht" ]
+  ok "$?" "CONTROLE: main houdt het werk van de andere schrijver en krijgt de zinnen erbij"
   [ "$(cat "$W/main-kant/versie.txt" 2>/dev/null)" != "v99.99" ]
-  ok "$?" "CONTROLE: en versie.txt van de run ook niet, want dat nummer hoort bij het toepassen"
+  ok "$?" "CONTROLE: en versie.txt van de run landt niet, want dat nummer hoort bij het toepassen"
+
+  # GEVAL 3: met een lading, en een toepasser die hem laat liggen. Dit moet rood zijn.
+  echo "wat de bot vannacht schreef" > "$W/run/index.html"
+  rm -f "$SPOOR"
+  printf '%s\n' '#!/usr/bin/env node' \
+    'require("fs").writeFileSync(process.env.PROEF_SPOOR, "aangeroepen");' \
+    'process.exit(2);' > "$W/run/tools/curriculum-toepassen.js"
+  (cd "$W/run" && WORTEL="$W/run" PROEF_SPOOR="$SPOOR" POGINGEN=1 \
+     sh "$WORTEL_SCRIPT" "proef: lading blijft liggen" index.html versie.txt tools/avondrun-hart.json >/dev/null 2>&1)
+  [ "$?" != "0" ]
+  ok "$?" "CONTROLE: een lading die blijft liggen is ook een fout, ook al zegt de toepasser 2"
+  rm -f "$W/run/tools/curriculum-lading.json"
 
   # tweede levering zonder dat er iets veranderd is: dat hoort geen lege commit op te leveren
   VOOR=$(cd "$W/main-kant" && git rev-parse HEAD)
