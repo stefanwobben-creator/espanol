@@ -1,5 +1,5 @@
 {
- "wanneer": "2026-12-31T08:58:24.785Z",
+ "wanneer": "2027-01-01T09:10:47.311Z",
  "gelukt": true,
  "ladder": "server (https://espanol-qbm8.onrender.com/api/admin/llm) · anthropic:claude-sonnet-4-5 voorop",
  "voorraadDagen": null,
@@ -10,15 +10,14 @@
   "nieuweLes": 0
  },
  "geleverd": {
-  "zinnen": 2,
+  "zinnen": 3,
   "toetsjes": 0,
-  "kaal": 2,
+  "kaal": 3,
   "nieuweLes": 0
  },
  "versie": "v23.290",
  "klachten": [
-  "tijdsaanduiding gevonden, dus eruit vóór de tegenlezer: s744 (ayer)",
-  "s746: afgekeurd — De vertaling 'un vaso de azúcar' is onnatuurlijk Spaans; het moet 'un poco de azúcar' of 'una cucharada de azúcar' zijn."
+  "tijdsaanduiding gevonden, dus eruit vóór de tegenlezer: s745 (después)"
  ],
  "mis": null,
  "kaalVerloop": [
@@ -26,7 +25,7 @@
    "poging": 1,
    "gemaakt": 4,
    "naZeef": 3,
-   "naKeuring": 2
+   "naKeuring": 3
   }
  ],
  "reden": null,
@@ -35,5 +34,5 @@
  "gepubliceerd": true,
  "status": "gepubliceerd",
  "pogingen": 1,
- "afgemaakt": "2026-12-31T09:09:09.068Z"
+ "afgemaakt": "2027-01-01T09:20:51.722Z"
 }
