@@ -1625,7 +1625,7 @@ function vroegVraag(){
 
 <script>
 "use strict";
-var APP_VERSIE = "v23.291";
+var APP_VERSIE = "v23.292";
 /* ================= CONTENT · BATCH 1 (hoofdstuk: El español y tú + Frida Kahlo) ================= */
 var BATCH = "batch-1";
 
@@ -12732,6 +12732,37 @@ function lessonUnlocked(i){
   if(prev.stub) return false;
   return lessonOpen(prev);
 }
+/* ================= EN DE LES DIE JE OP CURSUS DOET (v23.292) =================
+
+   Stefan, 1 januari: "A2 is de basis he maar ik zit ook al halverwege in cervantes B1."
+
+   Zijn spoor telt 34 lessen (tien A2 van AULA, vierentwintig B1 van de curriculum-bot) en hij heeft
+   er twaalf af. De ladder hierboven laat er een tegelijk door, dus de les die bij zijn
+   Cervantes-week hoort ligt zeven sloten verderop. Die ladder klopt voor wie alleen deze app heeft;
+   voor wie twee keer per week in een B1-klas zit is hij een hek om een weiland waar hij al in staat.
+
+   S.lesVrij is wat hij zelf heeft opengezet, per les, en verder niets: de lessen ertussen blijven
+   dicht en worden niet als gedaan gemerkt. Dit is geen sprong maar een tweede spoor.
+
+   WAAR DIT WEL GELDT EN WAAR NIET. Overal waar het om materiaal gaat (woorden, zinnen, toetsjes,
+   de woordpoort) telt een opengezette les mee, want een les waarvan de woorden niet in je doosjes
+   komen is geen les maar een bladzijde. huidigeLes() kijkt juist NIET hierheen: de dagkaart blijft
+   op de ladder lopen, en dat is precies wat "A2 is de basis" betekent. Zou de dagles meespringen,
+   dan was dit een omweg om de basis heen in plaats van een spoor ernaast. */
+function lessonVrij(id){
+  try { return !!(S.lesVrij && S.lesVrij[id]); } catch(e){ return false; }
+}
+function lessonOpenbaar(i){
+  var ls = tLessons();
+  var l = ls[i];
+  if(!l || l.stub) return false;
+  return lessonUnlocked(i) || lessonVrij(l.id);
+}
+function lessonZetVrij(id){
+  S.lesVrij = S.lesVrij || {};
+  S.lesVrij[id] = today();
+  persist();
+}
 function checkLessonComplete(){
   var ls = tLessons().concat(reviewLessons());
   for(var i=0;i<ls.length;i++){
@@ -12772,7 +12803,9 @@ function checkLessonComplete(){
 function allowedWordIds(){
   if(scopeLesson) return scopeLesson.words;
   var ls = tLessons(), out = [];
-  for(var i=0;i<ls.length;i++){ if(!ls[i].stub && lessonUnlocked(i)) out = out.concat(ls[i].words); }
+  /* v23.292: ook wat je zelf hebt opengezet, anders leer je een les waarvan de woorden nooit
+     in je doosjes komen. */
+  for(var i=0;i<ls.length;i++){ if(lessonOpenbaar(i)) out = out.concat(ls[i].words); }
   if(!out.length) out = WORDS.map(function(w){ return w.id; });
   // Uitgelezen Chispa-boek-hoofdstukken: hun woordenlijst gaat automatisch de Woordjes-wachtrij in.
   BOOK.forEach(function(h){
@@ -12798,7 +12831,7 @@ function allowedWordIds(){
 function allowedSentIds(){
   if(scopeLesson) return scopeLesson.sents;
   var ls = tLessons(), out = [];
-  for(var i=0;i<ls.length;i++){ if(!ls[i].stub && lessonUnlocked(i)) out = out.concat(ls[i].sents); }
+  for(var i=0;i<ls.length;i++){ if(lessonOpenbaar(i)) out = out.concat(ls[i].sents); }
   if(!out.length) out = SENTENCES.map(function(s){ return s.id; });
   return out;
 }
@@ -12947,7 +12980,7 @@ function dagPortie(){
        willekeur — dat laat hij door. Anders remt de poort precies het materiaal af waar je aan werkt. */
     var inLes = {};
     tLessons().forEach(function(l, i){
-      if(l.stub || !lessonUnlocked(i)) return;
+      if(!lessonOpenbaar(i)) return;
       l.words.forEach(function(id){ inLes[id] = 1; });
     });
     var binnen = [], buiten = [];
@@ -19803,7 +19836,7 @@ function lesFlowQuizId(){
   // alle 35 zinnen). Gemeten: daardoor stond de woordinname vanaf dag 12 weer op één woord per dag.
   var lsAlle = tLessons(), i2, lq, j2, qid2;
   for(i2 = 0; i2 < lsAlle.length; i2++){
-    if(lsAlle[i2].stub || !lessonUnlocked(i2)) continue;
+    if(!lessonOpenbaar(i2)) continue;
     lq = lsAlle[i2].quizzes || [];
     for(j2 = 0; j2 < lq.length; j2++){
       qid2 = lq[j2];
@@ -25059,29 +25092,40 @@ function cursusRijenHtml(){
   var ls = tLessons();
   var html = "";
   ls.forEach(function(l, i){
-      var unlocked = lessonUnlocked(i) && !l.stub;
+      var unlocked = lessonOpenbaar(i);
       var p = l.stub ? null : lessonProgress(l);
       var status, cls = "lesson";
       if(l.stub){
         status = "🔜"; cls += " locked";
       } else if(p.done){
         status = "✓"; cls += " done";
-      } else if(lessonUnlocked(i)){
-        status = "▶";
+      } else if(unlocked){
+        /* v23.292: een les die je zelf hebt opengezet krijgt een eigen teken. Niet om hem te
+           onderscheiden van een verdiende les maar om te laten zien dat de ladder hem nog niet had
+           bereikt: je loopt er naast, niet voor. */
+        status = lessonVrij(l.id) && !lessonUnlocked(i) ? "▶ ✎" : "▶";
       } else {
         status = "🔒"; cls += " locked";
       }
       var sub = lesDoel(l);
       if(l.stub){ sub += ct(" · volgt in de wekelijkse update", " · coming in the weekly update"); }
-      else if(p && !p.done && lessonUnlocked(i)){
+      else if(p && !p.done && unlocked){
         var parts = [];
         if(!p.spiek) parts.push(ct("start met de spiekbrief","start with the cheat sheet"));
         else { parts.push(ct("woorden ","words ")+p.w+"/"+p.wt); parts.push(ct("zinnen ","sentences ")+p.s+"/"+p.stt); parts.push(ct("toetsjes ","quizzes ")+p.q+"/"+p.qt); }
         sub = parts.join(" · ");
       }
-      html += "<div class='"+cls+"' data-les='"+(l.stub||!lessonUnlocked(i)?"":l.id)+"'>"+
+      html += "<div class='"+cls+"' data-les='"+(unlocked ? l.id : "")+"'>"+
         "<div class='lnum'>"+l.num+"</div>"+
-        "<div class='lbody'><b>"+l.titel+"</b><span>"+sub+"</span></div>"+
+        "<div class='lbody'><b>"+l.titel+"</b><span>"+sub+"</span>"+
+          /* v23.292: de knop zit in de rij en niet in een apart menu, want hij hoort bij die ene
+             les. Alleen op een les die nog dicht zit en die echt bestaat. */
+          (!unlocked && !l.stub
+            ? "<button type='button' class='ghost lesvrij' data-vrij='"+l.id+"' "+
+              "style='margin-top:6px; padding:4px 10px; font-size:.78rem'>"+
+              ct("Deze doe ik op cursus","I'm doing this one in class")+"</button>"
+            : "")+
+        "</div>"+
         "<div class='lstatus'>"+status+"</div></div>";
     });
     var rl = reviewLessons();
@@ -25115,6 +25159,15 @@ function renderCursus(){
       show("lessen");
       openLesson(l);
     }; }
+  });
+  /* v23.292: en de knop om er een open te zetten. stopPropagation, anders opent de rij zich
+     tegelijk en zie je het lijstje nooit bijwerken. */
+  el.querySelectorAll("[data-vrij]").forEach(function(b){
+    b.onclick = function(ev){
+      if(ev && ev.stopPropagation) ev.stopPropagation();
+      lessonZetVrij(b.getAttribute("data-vrij"));
+      renderCursus();
+    };
   });
 }
 
