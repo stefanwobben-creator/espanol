@@ -1,25 +1,32 @@
 {
- "wanneer": "2027-01-01T09:10:47.311Z",
- "gelukt": true,
+ "wanneer": "2027-01-02T08:54:10.235Z",
+ "gelukt": false,
  "ladder": "server (https://espanol-qbm8.onrender.com/api/admin/llm) · anthropic:claude-sonnet-4-5 voorop",
- "voorraadDagen": null,
+ "voorraadDagen": 0,
  "beloofd": {
-  "gaten": 0,
-  "toetsje": 0,
+  "gaten": 2,
+  "toetsje": 1,
   "kaal": 1,
-  "nieuweLes": 0
+  "nieuweLes": 1
  },
  "geleverd": {
-  "zinnen": 3,
-  "toetsjes": 0,
+  "zinnen": 8,
+  "toetsjes": 1,
   "kaal": 3,
   "nieuweLes": 0
  },
- "versie": "v23.290",
+ "versie": "v23.293",
  "klachten": [
-  "tijdsaanduiding gevonden, dus eruit vóór de tegenlezer: s745 (después)"
+  "s747: afgekeurd — De zin is wel correct Spaans, maar niet natuurlijk in gesproken taal; 'Se le quedó el móvil en el tren' klinkt onnatuurlijk in een gesprek tussen Nederlanders. Een betere optie is 'Dejó el móvil en el tren' (die is natuurlijker).",
+  "tijdsaanduiding gevonden, dus eruit vóór de tegenlezer: s749 (anoche)",
+  "server gaf 502 op /api/admin/llm",
+  "niets bruikbaars uit het model; eerste 160 tekens: (niets teruggekregen)",
+  "geen bruikbare les van het model",
+  "MISLUKT: beloofd en niet geleverd: de nieuwe les. Kijk hierboven welk onderdeel afhaakte."
  ],
- "mis": null,
+ "mis": [
+  "de nieuwe les"
+ ],
  "kaalVerloop": [
   {
    "poging": 1,
@@ -28,11 +35,11 @@
    "naKeuring": 3
   }
  ],
- "reden": null,
+ "reden": "de run is niet afgemaakt",
  "geweigerd": 0,
- "gegenereerd": true,
- "gepubliceerd": true,
- "status": "gepubliceerd",
- "pogingen": 1,
- "afgemaakt": "2027-01-01T09:20:51.722Z"
+ "gegenereerd": false,
+ "gepubliceerd": false,
+ "status": "geklapt",
+ "pogingen": 2,
+ "afgemaakt": "2027-01-02T08:54:29.364Z"
 }
